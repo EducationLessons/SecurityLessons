@@ -1,0 +1,202 @@
+@SecurityApp.API_HostAddress = http://localhost:5292
+
+### Get Rate Limit Info
+GET {{SecurityApp.API_HostAddress}}/api/rate-limit/info
+Accept: application/json
+
+###
+
+### Get Test Instructions
+GET {{SecurityApp.API_HostAddress}}/api/rate-limit/test-all
+Accept: application/json
+
+###
+
+# ============================================================================
+# 1. FIXED WINDOW RATE LIMITER (10 requests/minute)
+# ============================================================================
+
+### Fixed Window - Request 1
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+Accept: application/json
+
+### Fixed Window - Request 2
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+
+### Fixed Window - Request 3
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+
+### Fixed Window - Request 4
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+
+### Fixed Window - Request 5
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+
+### Fixed Window - Request 6
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+
+### Fixed Window - Request 7
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+
+### Fixed Window - Request 8
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+
+### Fixed Window - Request 9
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+
+### Fixed Window - Request 10
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+
+### Fixed Window - Request 11 (Should be rejected - 429)
+GET {{SecurityApp.API_HostAddress}}/api/demo/fixed-window
+
+###
+
+# ============================================================================
+# 2. SLIDING WINDOW RATE LIMITER (15 requests/minute)
+# ============================================================================
+
+### Sliding Window - Request 1
+GET {{SecurityApp.API_HostAddress}}/api/demo/sliding-window
+
+### Sliding Window - Request 2
+GET {{SecurityApp.API_HostAddress}}/api/demo/sliding-window
+
+### Sliding Window - Request 3
+GET {{SecurityApp.API_HostAddress}}/api/demo/sliding-window
+
+### Sliding Window - Request 4
+GET {{SecurityApp.API_HostAddress}}/api/demo/sliding-window
+
+### Sliding Window - Request 5
+GET {{SecurityApp.API_HostAddress}}/api/demo/sliding-window
+
+###
+
+# ============================================================================
+# 3. TOKEN BUCKET RATE LIMITER (20 tokens, refill 5 every 10 seconds)
+# ============================================================================
+
+### Token Bucket - Burst Test (1-20 should succeed)
+GET {{SecurityApp.API_HostAddress}}/api/demo/token-bucket
+
+### Token Bucket - Request 2
+GET {{SecurityApp.API_HostAddress}}/api/demo/token-bucket
+
+### Token Bucket - Request 3
+GET {{SecurityApp.API_HostAddress}}/api/demo/token-bucket
+
+### Token Bucket - Request 21 (Should be rejected initially)
+GET {{SecurityApp.API_HostAddress}}/api/demo/token-bucket
+
+### Token Bucket - Wait 10 seconds then retry (should get 5 tokens back)
+GET {{SecurityApp.API_HostAddress}}/api/demo/token-bucket
+
+###
+
+# ============================================================================
+# 4. CONCURRENCY RATE LIMITER (5 concurrent requests max)
+# ============================================================================
+
+### Concurrency - Request 1 (sends 6 concurrent requests)
+### Run all 6 together quickly to test concurrency limit
+GET {{SecurityApp.API_HostAddress}}/api/demo/concurrency
+
+### Concurrency - Request 2
+GET {{SecurityApp.API_HostAddress}}/api/demo/concurrency
+
+### Concurrency - Request 3
+GET {{SecurityApp.API_HostAddress}}/api/demo/concurrency
+
+### Concurrency - Request 4
+GET {{SecurityApp.API_HostAddress}}/api/demo/concurrency
+
+### Concurrency - Request 5
+GET {{SecurityApp.API_HostAddress}}/api/demo/concurrency
+
+### Concurrency - Request 6 (Should wait or be rejected)
+GET {{SecurityApp.API_HostAddress}}/api/demo/concurrency
+
+###
+
+# ============================================================================
+# 5. PER-USER RATE LIMITER (30 requests/minute per IP)
+# ============================================================================
+
+### Per-User - Check your IP and limit
+GET {{SecurityApp.API_HostAddress}}/api/demo/per-user
+
+### Per-User - Request 2
+GET {{SecurityApp.API_HostAddress}}/api/demo/per-user
+
+### Per-User - Request 3
+GET {{SecurityApp.API_HostAddress}}/api/demo/per-user
+
+###
+
+# ============================================================================
+# 6. CHAINED RATE LIMITER (Multiple constraints)
+# ============================================================================
+
+### Chained - Request 1
+GET {{SecurityApp.API_HostAddress}}/api/demo/chained
+
+### Chained - Request 2
+GET {{SecurityApp.API_HostAddress}}/api/demo/chained
+
+### Chained - Request 3
+GET {{SecurityApp.API_HostAddress}}/api/demo/chained
+
+### Chained - Request 4 (Should be limited)
+GET {{SecurityApp.API_HostAddress}}/api/demo/chained
+
+###
+
+# ============================================================================
+# 7. TIERED RATE LIMITER (Different limits per tier)
+# ============================================================================
+
+### Tiered - Bronze (10 requests/min - default)
+GET {{SecurityApp.API_HostAddress}}/api/demo/tiered
+
+### Tiered - Silver (50 requests/min)
+GET {{SecurityApp.API_HostAddress}}/api/demo/tiered?tier=silver
+
+### Tiered - Gold (200 requests/min)
+GET {{SecurityApp.API_HostAddress}}/api/demo/tiered?tier=gold
+
+### Tiered - Platinum (1000 requests/min)
+GET {{SecurityApp.API_HostAddress}}/api/demo/tiered?tier=platinum
+
+###
+
+# ============================================================================
+# LOAD TESTING SCENARIOS
+# ============================================================================
+
+### Scenario 1: Test Fixed Window Boundary
+### Make 10 requests at 59 seconds, then 10 more at 1 second of next minute
+### Both batches should succeed (window resets)
+
+### Scenario 2: Test Sliding Window Smoothness
+### Make requests gradually over 2 minutes
+### Should have smoother rejection pattern than Fixed Window
+
+### Scenario 3: Test Token Bucket Burst
+### Make 20 rapid requests (should succeed)
+### Make 10 more (should be rejected)
+### Wait 10 seconds, make 5 more (should succeed)
+
+### Scenario 4: Test Concurrency with Delays
+### Send 10 simultaneous requests to concurrency endpoint
+### First 5 should process, next 5 should queue or reject
+
+### Scenario 5: Test Per-User Independence
+### Open in multiple browsers/IPs
+### Each should have independent 30 req/min limit
+
+### Scenario 6: Test Tier Comparison
+### Compare bronze (10/min) vs gold (200/min)
+### Same request pattern, different results
+
+###
