@@ -1,6 +1,143 @@
-@SecurityApp.API_HostAddress = http://localhost:5292
+﻿@SecurityApp.API_HostAddress = http://localhost:5292
+@SecurityApp.API_HostAddress_HTTPS = https://localhost:5001
+@ApiKey = dev-key-123456789
+@InvalidApiKey = invalid-key-xxx
 
-GET {{SecurityApp.API_HostAddress}}/weatherforecast/
+### ====================================
+### CONTROLLER-BASED API ENDPOINTS
+### ====================================
+
+### 1. Products - Public (API Key gerektirmez)
+GET {{SecurityApp.API_HostAddress}}/api/products/public
 Accept: application/json
+
+###
+
+### 2. Products - Protected (API Key gerekli)
+GET {{SecurityApp.API_HostAddress}}/api/products/protected
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+### 3. Products - Protected (API Key OLMADAN - 401 bekleniyor)
+GET {{SecurityApp.API_HostAddress}}/api/products/protected
+Accept: application/json
+
+###
+
+### 4. Products - Protected (GEÇERSİZ API Key - 401 bekleniyor)
+GET {{SecurityApp.API_HostAddress}}/api/products/protected
+Accept: application/json
+X-API-Key: {{InvalidApiKey}}
+
+###
+
+### 5. Products - Create Product (POST - API Key gerekli)
+POST {{SecurityApp.API_HostAddress}}/api/products/protected
+Content-Type: application/json
+X-API-Key: {{ApiKey}}
+
+{
+  "name": "Yeni Test Ürünü",
+  "price": 299.99
+}
+
+###
+
+### 6. Products - Admin (API Key gerekli)
+GET {{SecurityApp.API_HostAddress}}/api/products/admin
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+### ====================================
+### MINIMAL API ENDPOINTS
+### ====================================
+
+### 7. Minimal Products - Public (API Key gerektirmez)
+GET {{SecurityApp.API_HostAddress}}/api/minimal-products/public
+Accept: application/json
+
+###
+
+### 8. Minimal Products - Protected (API Key gerekli)
+GET {{SecurityApp.API_HostAddress}}/api/minimal-products/protected
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+### 9. Minimal Products - Protected (API Key OLMADAN - 401 bekleniyor)
+GET {{SecurityApp.API_HostAddress}}/api/minimal-products/protected
+Accept: application/json
+
+###
+
+### 10. Minimal Products - Create Product (POST - API Key gerekli)
+POST {{SecurityApp.API_HostAddress}}/api/minimal-products/protected
+Content-Type: application/json
+X-API-Key: {{ApiKey}}
+
+{
+  "name": "Minimal API Test Ürünü",
+  "price": 450.50
+}
+
+###
+
+### 11. Minimal Products - Admin (API Key gerekli)
+GET {{SecurityApp.API_HostAddress}}/api/minimal-products/admin
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+### 12. Minimal Products - Alternative Protected (WithMetadata örneği)
+GET {{SecurityApp.API_HostAddress}}/api/minimal-products/alternative-protected
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+### ====================================
+### GRUP KORUMALI MINIMAL API ENDPOINTS
+### ====================================
+
+### 13. Minimal Secure - Users (Grup koruması - API Key gerekli)
+GET {{SecurityApp.API_HostAddress}}/api/minimal-secure/users
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+### 14. Minimal Secure - Users (API Key OLMADAN - 401 bekleniyor)
+GET {{SecurityApp.API_HostAddress}}/api/minimal-secure/users
+Accept: application/json
+
+###
+
+### 15. Minimal Secure - Orders (Grup koruması - API Key gerekli)
+GET {{SecurityApp.API_HostAddress}}/api/minimal-secure/orders
+Accept: application/json
+X-API-Key: {{ApiKey}}
+
+###
+
+### ====================================
+### HTTPS ENDPOINTS (Docker: Port 5001)
+### ====================================
+
+### 16. HTTPS - Products Public
+GET {{SecurityApp.API_HostAddress_HTTPS}}/api/products/public
+Accept: application/json
+
+###
+
+### 17. HTTPS - Minimal Products Protected
+GET {{SecurityApp.API_HostAddress_HTTPS}}/api/minimal-products/protected
+Accept: application/json
+X-API-Key: {{ApiKey}}
 
 ###
