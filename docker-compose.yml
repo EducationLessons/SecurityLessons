@@ -1,0 +1,6 @@
+services:
+  securityapp.api:
+    image: ${DOCKER_REGISTRY-}securityappapi
+    build:
+      context: .
+      dockerfile: SecurityApp.API/Dockerfile
