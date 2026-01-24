@@ -29,7 +29,146 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             ValidIssuer = jwtOptions.Issuer,
             ValidAudience = jwtOptions.Audience,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey))
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey)),
+            ClockSkew = TimeSpan.Zero
+        };
+
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>();
+
+                logger.LogInformation("=== JWT Token Received ===");
+
+                var authHeader = context.Request.Headers.Authorization.ToString();
+                logger.LogInformation("Authorization Header: '{AuthHeader}'", authHeader);
+                logger.LogInformation("Header Length: {Length}", authHeader.Length);
+                logger.LogInformation("Header IsEmpty: {IsEmpty}", string.IsNullOrEmpty(authHeader));
+
+                if (!string.IsNullOrEmpty(authHeader))
+                {
+                    var parts = authHeader.Split(' ');
+                    logger.LogInformation("Header Parts Count: {Count}", parts.Length);
+
+                    if (parts.Length == 2)
+                    {
+                        logger.LogInformation("Scheme: '{Scheme}'", parts[0]);
+                        logger.LogInformation("Token Length: {TokenLength}", parts[1].Length);
+                        logger.LogInformation("Token First 50 chars: {TokenStart}",
+                            parts[1].Length > 50 ? parts[1][..50] : parts[1]);
+
+                        try
+                        {
+                            var handler = new System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler();
+                            var canRead = handler.CanReadToken(parts[1]);
+                            logger.LogInformation("Can Read Token: {CanRead}", canRead);
+
+                            if (canRead)
+                            {
+                                var jwtToken = handler.ReadJwtToken(parts[1]);
+                                logger.LogInformation("Token successfully parsed!");
+                                logger.LogInformation("Token Issuer: {Issuer}", jwtToken.Issuer);
+                                logger.LogInformation("Token Audiences: {Audiences}",
+                                    string.Join(", ", jwtToken.Audiences));
+                                logger.LogInformation("Token Expires: {Expires}", jwtToken.ValidTo);
+                                logger.LogInformation("Current UTC: {Now}", DateTime.UtcNow);
+                                logger.LogInformation("Is Expired: {IsExpired}", jwtToken.ValidTo < DateTime.UtcNow);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            logger.LogError("Failed to parse token: {Error}", ex.Message);
+                            logger.LogError("Exception Type: {Type}", ex.GetType().Name);
+                        }
+                    }
+                }
+                else
+                {
+                    logger.LogWarning("No Authorization header found!");
+                }
+
+                return Task.CompletedTask;
+            },
+
+            OnTokenValidated = context =>
+            {
+                var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>();
+                logger.LogInformation("=== JWT Token Validated Successfully ===");
+
+                if (context.Principal?.Identity is not null)
+                {
+                    logger.LogInformation("User authenticated: {UserName}", context.Principal.Identity.Name);
+                    logger.LogInformation("Claims:");
+                    foreach (var claim in context.Principal.Claims)
+                    {
+                        logger.LogInformation("  - {ClaimType}: {ClaimValue}", claim.Type, claim.Value);
+                    }
+                }
+
+                return Task.CompletedTask;
+            },
+
+            OnAuthenticationFailed = context =>
+            {
+                var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>();
+                logger.LogError("=== JWT Authentication Failed ===");
+                logger.LogError("Exception: {ExceptionMessage}", context.Exception.Message);
+                logger.LogError("Exception Type: {ExceptionType}", context.Exception.GetType().Name);
+                logger.LogError("Stack Trace: {StackTrace}", context.Exception.StackTrace);
+
+                if (context.Exception.InnerException is not null)
+                {
+                    logger.LogError("Inner Exception: {InnerException}", context.Exception.InnerException.Message);
+                }
+
+                var token = context.Request.Headers.Authorization.ToString().Replace("Bearer ", "");
+                if (!string.IsNullOrEmpty(token))
+                {
+                    try
+                    {
+                        var handler = new System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler();
+                        var jwtToken = handler.ReadJwtToken(token);
+
+                        logger.LogError("Token Details:");
+                        logger.LogError("  - Issuer: {Issuer}", jwtToken.Issuer);
+                        logger.LogError("  - Audiences: {Audiences}", string.Join(", ", jwtToken.Audiences));
+                        logger.LogError("  - Valid From: {ValidFrom}", jwtToken.ValidFrom);
+                        logger.LogError("  - Valid To: {ValidTo}", jwtToken.ValidTo);
+                        logger.LogError("  - Is Expired: {IsExpired}", jwtToken.ValidTo < DateTime.UtcNow);
+
+                        logger.LogError("Expected Configuration:");
+                        logger.LogError("  - Expected Issuer: {ExpectedIssuer}",
+                            options.TokenValidationParameters.ValidIssuer);
+                        logger.LogError("  - Expected Audience: {ExpectedAudience}",
+                            options.TokenValidationParameters.ValidAudience);
+                    }
+                    catch (Exception ex)
+                    {
+                        logger.LogError("Failed to read token details: {Error}", ex.Message);
+                    }
+                }
+
+                return Task.CompletedTask;
+            },
+
+            OnChallenge = context =>
+            {
+                var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>();
+                logger.LogWarning("=== JWT Challenge ===");
+                logger.LogWarning("Error: {Error}", context.Error ?? "(null)");
+                logger.LogWarning("Error Description: {ErrorDescription}", context.ErrorDescription ?? "(null)");
+                logger.LogWarning("Error Uri: {ErrorUri}", context.ErrorUri ?? "(null)");
+                logger.LogWarning("AuthenticateFailure: {Failure}", context.AuthenticateFailure?.Message ?? "(null)");
+
+                if (context.AuthenticateFailure is not null)
+                {
+                    logger.LogWarning("AuthenticateFailure Type: {Type}", context.AuthenticateFailure.GetType().Name);
+                    logger.LogWarning("AuthenticateFailure Details: {Details}", context.AuthenticateFailure.ToString());
+                }
+
+                return Task.CompletedTask;
+            }
         };
     });
 
@@ -47,56 +186,60 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapPost("/oauth/token", (TokenRequest request, ITokenService tokenService) =>
-{
-    if (request.GrantType != "client_credentials")
     {
-        return Results.BadRequest(new { error = "unsupported_grant_type", error_description = "Only client_credentials grant type is supported" });
-    }
+        if (request.GrantType != "client_credentials")
+        {
+            return Results.BadRequest(new
+            {
+                error = "unsupported_grant_type", error_description = "Only client_credentials grant type is supported"
+            });
+        }
 
-    if (string.IsNullOrWhiteSpace(request.ClientId) || string.IsNullOrWhiteSpace(request.ClientSecret))
+        if (string.IsNullOrWhiteSpace(request.ClientId) || string.IsNullOrWhiteSpace(request.ClientSecret))
+        {
+            return Results.BadRequest(new
+                { error = "invalid_request", error_description = "ClientId and ClientSecret are required" });
+        }
+
+        if (!tokenService.ValidateClient(request.ClientId, request.ClientSecret))
+        {
+            return Results.Unauthorized();
+        }
+
+        var token = tokenService.GenerateToken(request.ClientId);
+        return Results.Ok(token);
+    })
+    .WithName("GetToken")
+    .WithOpenApi();
+
+app.MapGet("/api/products", [Authorize]() =>
     {
-        return Results.BadRequest(new { error = "invalid_request", error_description = "ClientId and ClientSecret are required" });
-    }
+        var products = new[]
+        {
+            new { Id = 1, Name = "Laptop", Price = 1200.00 },
+            new { Id = 2, Name = "Mouse", Price = 25.50 },
+            new { Id = 3, Name = "Keyboard", Price = 75.00 }
+        };
 
-    if (!tokenService.ValidateClient(request.ClientId, request.ClientSecret))
+        return Results.Ok(products);
+    })
+    .WithName("GetProducts")
+    .WithOpenApi();
+
+app.MapGet("/api/orders", [Authorize](HttpContext context) =>
     {
-        return Results.Unauthorized();
-    }
+        var clientId = context.User.FindFirst("client_id")?.Value;
 
-    var token = tokenService.GenerateToken(request.ClientId);
-    return Results.Ok(token);
-})
-.WithName("GetToken")
-.WithOpenApi();
+        var orders = new[]
+        {
+            new { Id = 1, ClientId = clientId, Product = "Laptop", Quantity = 2, Total = 2400.00 },
+            new { Id = 2, ClientId = clientId, Product = "Mouse", Quantity = 5, Total = 127.50 }
+        };
 
-app.MapGet("/api/products", [Authorize] () =>
-{
-    var products = new[]
-    {
-        new { Id = 1, Name = "Laptop", Price = 1200.00 },
-        new { Id = 2, Name = "Mouse", Price = 25.50 },
-        new { Id = 3, Name = "Keyboard", Price = 75.00 }
-    };
-
-    return Results.Ok(products);
-})
-.WithName("GetProducts")
-.WithOpenApi();
-
-app.MapGet("/api/orders", [Authorize] (HttpContext context) =>
-{
-    var clientId = context.User.FindFirst("client_id")?.Value;
-    
-    var orders = new[]
-    {
-        new { Id = 1, ClientId = clientId, Product = "Laptop", Quantity = 2, Total = 2400.00 },
-        new { Id = 2, ClientId = clientId, Product = "Mouse", Quantity = 5, Total = 127.50 }
-    };
-
-    return Results.Ok(new { ClientId = clientId, Orders = orders });
-})
-.WithName("GetOrders")
-.WithOpenApi();
+        return Results.Ok(new { ClientId = clientId, Orders = orders });
+    })
+    .WithName("GetOrders")
+    .WithOpenApi();
 
 app.Run();
 

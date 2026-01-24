@@ -1,9 +1,11 @@
 @SecurityApp.API_HostAddress = http://localhost:5292
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbGllbnRfYXBwXzEiLCJqdGkiOiIzYjJiYWQzYy1hZTlkLTQyNDMtOGYyZi05M2Q4Yzg2ZTJlNWIiLCJjbGllbnRfaWQiOiJjbGllbnRfYXBwXzEiLCJleHAiOjE3NjkyNTk4OTAsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6NTI5MiIsImF1ZCI6Imh0dHA6Ly9sb2NhbGhvc3Q6NTI5MiJ9.PYxUQdaujwbGcg4FFNoT8FQRVkfgFZzKEYvcyv0naXM
 
 ### Step 1: Get Access Token (OAuth 2.0 Client Credentials)
 POST {{SecurityApp.API_HostAddress}}/oauth/token
 Content-Type: application/json
 Accept: application/json
+
 {
   "grant_type": "client_credentials",
   "client_id": "client_app_1",
@@ -15,6 +17,7 @@ Accept: application/json
 ### Step 1 (Alternative): Get Access Token with Second Client
 POST {{SecurityApp.API_HostAddress}}/oauth/token
 Content-Type: application/json
+Accept: application/json
 
 {
   "grant_type": "client_credentials",
@@ -24,18 +27,25 @@ Content-Type: application/json
 
 ###
 
+### Diagnostic: Check Token Details
+# Use the token from Step 1 response or update @token variable above
+GET {{SecurityApp.API_HostAddress}}/api/diagnostics/token
+Accept: application/json
+Authorization: Bearer {{token}}
+###
+
 ### Step 2: Get Products (Protected Endpoint)
-# Replace {access_token} with the token from Step 1
+# Use the token from Step 1 response or update @token variable above
 GET {{SecurityApp.API_HostAddress}}/api/products
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbGllbnRfYXBwXzEiLCJqdGkiOiI5MmY5NmI5MC1iYjJiLTQxYTAtOTJjNC0zNDYzMTNiNjFlYjgiLCJjbGllbnRfaWQiOiJjbGllbnRfYXBwXzEiLCJleHAiOjE3NjkyNTkxMzUsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMDEiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo3MDAxIn0.k0k556bpf0b80mjtSXnY33KfKrLZRSEzkF3A4hIeW30
+Authorization: Bearer {{token}}
 Accept: application/json
 
 ###
 
 ### Step 3: Get Orders (Protected Endpoint)
-# Replace {access_token} with the token from Step 1
+# Use the token from Step 1 response or update @token variable above
 GET {{SecurityApp.API_HostAddress}}/api/orders
-Authorization: Bearer {access_token}
+Authorization: Bearer {{token}}
 Accept: application/json
 
 ###
