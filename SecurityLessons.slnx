@@ -1,1 +1,3 @@
-<Solution />
+<Solution>
+  <Project Path="SecurityApp.API/SecurityApp.API.csproj" />
+</Solution>
