@@ -1,0 +1,66 @@
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
+using SecurityApp.API.Models;
+using SecurityApp.API.Options;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+
+namespace SecurityApp.API.Services;
+
+public interface ITokenService
+{
+    TokenResponse? GenerateToken(string clientId);
+    bool ValidateClient(string clientId, string clientSecret);
+}
+
+public class TokenService : ITokenService
+{
+    private readonly JwtOptions _jwtOptions;
+    private readonly OAuthOptions _oauthOptions;
+
+    public TokenService(IOptions<JwtOptions> jwtOptions, IOptions<OAuthOptions> oauthOptions)
+    {
+        _jwtOptions = jwtOptions.Value;
+        _oauthOptions = oauthOptions.Value;
+    }
+
+    public bool ValidateClient(string clientId, string clientSecret)
+    {
+        var client = _oauthOptions.Clients
+            .FirstOrDefault(c => c.ClientId == clientId && c.ClientSecret == clientSecret);
+        
+        return client is not null;
+    }
+
+    public TokenResponse? GenerateToken(string clientId)
+    {
+        var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtOptions.SecretKey));
+        var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
+
+        var claims = new[]
+        {
+            new Claim(JwtRegisteredClaimNames.Sub, clientId),
+            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new Claim("client_id", clientId)
+        };
+
+        var token = new JwtSecurityToken(
+            issuer: _jwtOptions.Issuer,
+            audience: _jwtOptions.Audience,
+            claims: claims,
+            expires: DateTime.UtcNow.AddMinutes(_jwtOptions.ExpirationMinutes),
+            signingCredentials: credentials
+        );
+
+        var tokenHandler = new JwtSecurityTokenHandler();
+        var accessToken = tokenHandler.WriteToken(token);
+
+        return new TokenResponse
+        {
+            AccessToken = accessToken,
+            TokenType = "Bearer",
+            ExpiresIn = _jwtOptions.ExpirationMinutes * 60
+        };
+    }
+}

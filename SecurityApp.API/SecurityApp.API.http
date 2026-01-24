@@ -1,6 +1,71 @@
 @SecurityApp.API_HostAddress = http://localhost:5292
 
-GET {{SecurityApp.API_HostAddress}}/weatherforecast/
+### Step 1: Get Access Token (OAuth 2.0 Client Credentials)
+POST {{SecurityApp.API_HostAddress}}/oauth/token
+Content-Type: application/json
+Accept: application/json
+{
+  "grant_type": "client_credentials",
+  "client_id": "client_app_1",
+  "client_secret": "secret_12345"
+}
+
+###
+
+### Step 1 (Alternative): Get Access Token with Second Client
+POST {{SecurityApp.API_HostAddress}}/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "client_credentials",
+  "client_id": "client_app_2",
+  "client_secret": "secret_67890"
+}
+
+###
+
+### Step 2: Get Products (Protected Endpoint)
+# Replace {access_token} with the token from Step 1
+GET {{SecurityApp.API_HostAddress}}/api/products
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbGllbnRfYXBwXzEiLCJqdGkiOiI5ODU0NTNiYS01ZGNlLTRlMzEtOTEyNi1iNWUzMjg0ZTI0ZjIiLCJjbGllbnRfaWQiOiJjbGllbnRfYXBwXzEiLCJleHAiOjE3NjkyNTkwMjksImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjcwMDEiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDo3MDAxIn0.dWUg5z_aXQF8ma7HECpW2aJnAZYzVFoClr-pdyyRsdE
+Accept: application/json
+
+###
+
+### Step 3: Get Orders (Protected Endpoint)
+# Replace {access_token} with the token from Step 1
+GET {{SecurityApp.API_HostAddress}}/api/orders
+Authorization: Bearer {access_token}
+Accept: application/json
+
+###
+
+### Error Test: Invalid Grant Type
+POST {{SecurityApp.API_HostAddress}}/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "password",
+  "client_id": "client_app_1",
+  "client_secret": "secret_12345"
+}
+
+###
+
+### Error Test: Invalid Credentials
+POST {{SecurityApp.API_HostAddress}}/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "client_credentials",
+  "client_id": "client_app_1",
+  "client_secret": "wrong_secret"
+}
+
+###
+
+### Error Test: Access Protected Endpoint Without Token
+GET {{SecurityApp.API_HostAddress}}/api/products
 Accept: application/json
 
 ###
