@@ -33,17 +33,29 @@ public class TokenService : ITokenService
         return client is not null;
     }
 
+
     public TokenResponse? GenerateToken(string clientId)
     {
+        var client = _oauthOptions.Clients.FirstOrDefault(c => c.ClientId == clientId);
+        if (client is null)
+        {
+            return null;
+        }
+
         var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtOptions.SecretKey));
         var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
 
-        var claims = new[]
+        var claims = new List<Claim>
         {
             new Claim(JwtRegisteredClaimNames.Sub, clientId),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim("client_id", clientId)
         };
+
+        foreach (var scope in client.Scopes)
+        {
+            claims.Add(new Claim("scope", scope));
+        }
 
         var token = new JwtSecurityToken(
             issuer: _jwtOptions.Issuer,

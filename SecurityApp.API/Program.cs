@@ -167,12 +167,44 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                     logger.LogWarning("AuthenticateFailure Details: {Details}", context.AuthenticateFailure.ToString());
                 }
 
+
                 return Task.CompletedTask;
             }
         };
     });
 
-builder.Services.AddAuthorization();
+// ========================================================================
+// APPROACH 2: Policy-Based Authorization with Lambda (Currently Used)
+// ========================================================================
+// This approach uses built-in RequireClaim directly in policies.
+// More concise and doesn't require a custom handler.
+// ========================================================================
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("ProductsRead", policy =>
+        policy.RequireClaim("scope", "products.read"));
+
+    options.AddPolicy("OrdersRead", policy =>
+        policy.RequireClaim("scope", "orders.read"));
+});
+
+// ========================================================================
+// APPROACH 1: Custom Handler Registration (Alternative - Commented Out)
+// ========================================================================
+// Uncomment these lines to use the custom ScopeAuthorizationHandler approach:
+//
+// builder.Services.AddAuthorization(options =>
+// {
+//     options.AddPolicy("ProductsRead", policy =>
+//         policy.Requirements.Add(new ScopeRequirement("products.read")));
+//
+//     options.AddPolicy("OrdersRead", policy =>
+//         policy.Requirements.Add(new ScopeRequirement("orders.read")));
+// });
+//
+// builder.Services.AddSingleton<IAuthorizationHandler, ScopeAuthorizationHandler>();
+// ========================================================================
 
 var app = builder.Build();
 
@@ -212,7 +244,7 @@ app.MapPost("/oauth/token", (TokenRequest request, ITokenService tokenService) =
     .WithName("GetToken")
     .WithOpenApi();
 
-app.MapGet("/api/products", [Authorize]() =>
+app.MapGet("/api/products", [Authorize(Policy = "ProductsRead")] () =>
     {
         var products = new[]
         {
@@ -226,7 +258,7 @@ app.MapGet("/api/products", [Authorize]() =>
     .WithName("GetProducts")
     .WithOpenApi();
 
-app.MapGet("/api/orders", [Authorize](HttpContext context) =>
+app.MapGet("/api/orders", [Authorize(Policy = "OrdersRead")] (HttpContext context) =>
     {
         var clientId = context.User.FindFirst("client_id")?.Value;
 
