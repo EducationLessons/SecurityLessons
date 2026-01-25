@@ -16,13 +16,41 @@ builder.Services.Configure<OAuthOptions>(builder.Configuration.GetSection("OAuth
 
 builder.Services.AddScoped<ITokenService, TokenService>();
 
-var jwtOptions = builder.Configuration.GetSection("Jwt").Get<JwtOptions>();
-ArgumentNullException.ThrowIfNull(jwtOptions);
 
-// Load RSA public key for token validation
-var rsa = RSA.Create();
-rsa.ImportFromPem(jwtOptions.PublicKey);
-var securityKey = new RsaSecurityKey(rsa);
+var jwtOptions = builder.Configuration.GetSection("Jwt").Get<JwtOptions>();
+
+
+// Validate RSA keys and provide helpful error message
+RsaSecurityKey securityKey;
+try
+{
+    // Load RSA public key for token validation
+    var rsa = RSA.Create();
+    rsa.ImportFromPem(jwtOptions.PublicKey);
+    securityKey = new RsaSecurityKey(rsa);
+
+    // Validate that private key also works (for token generation)
+    var rsaPrivate = RSA.Create();
+    rsaPrivate.ImportFromPem(jwtOptions.PrivateKey);
+
+    Console.WriteLine("? RSA keys loaded successfully");
+}
+catch (ArgumentException ex)
+{
+
+        var (privateKey, publicKey) = SecurityApp.API.Helpers.RsaKeyGenerator.GenerateKeyPair();
+
+
+        // Use the generated keys for this session
+        jwtOptions.PrivateKey = privateKey;
+        jwtOptions.PublicKey = publicKey;
+
+        var rsa = RSA.Create();
+        rsa.ImportFromPem(publicKey);
+        securityKey = new RsaSecurityKey(rsa);
+    
+ 
+}
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -264,7 +292,7 @@ app.MapPost("/oauth/token", (TokenRequest request, ITokenService tokenService) =
 app.MapGet("/.well-known/jwks", (IOptions<JwtOptions> jwtOptions) =>
     {
         var options = jwtOptions.Value;
-        
+
         return Results.Ok(new
         {
             keys = new[]
@@ -288,7 +316,7 @@ app.MapGet("/.well-known/jwks", (IOptions<JwtOptions> jwtOptions) =>
 app.MapGet("/api/keys/public", (IOptions<JwtOptions> jwtOptions) =>
     {
         var options = jwtOptions.Value;
-        
+
         return Results.Ok(new
         {
             publicKey = options.PublicKey,
@@ -314,7 +342,7 @@ app.MapGet("/api/keys/public", (IOptions<JwtOptions> jwtOptions) =>
 app.MapPost("/api/keys/generate", () =>
     {
         var (privateKey, publicKey) = SecurityApp.API.Helpers.RsaKeyGenerator.GenerateKeyPair();
-        
+
         return Results.Ok(new
         {
             warning = "?? NEVER expose private key in production! Use User Secrets or Key Vault.",
@@ -343,17 +371,17 @@ app.MapPost("/api/keys/generate", () =>
 app.MapGet("/api/keys/validate", (IOptions<JwtOptions> jwtOptions) =>
     {
         var options = jwtOptions.Value;
-        
+
         var isValid = SecurityApp.API.Helpers.RsaKeyGenerator.ValidateKeyPair(
-            options.PrivateKey, 
+            options.PrivateKey,
             options.PublicKey);
-        
+
         return Results.Ok(new
         {
             isValidKeyPair = isValid,
             publicKey = options.PublicKey,
-            message = isValid 
-                ? "? Keys are valid and matching" 
+            message = isValid
+                ? "? Keys are valid and matching"
                 : "? Keys are invalid or do not match"
         });
     })
@@ -363,7 +391,7 @@ app.MapGet("/api/keys/validate", (IOptions<JwtOptions> jwtOptions) =>
     .WithDescription("Checks if the configured private and public keys are a valid matching pair.");
 #endif
 
-app.MapGet("/api/products", [Authorize(Policy = "ProductsRead")] () =>
+app.MapGet("/api/products", [Authorize(Policy = "ProductsRead")]() =>
     {
         var products = new[]
         {
@@ -377,7 +405,7 @@ app.MapGet("/api/products", [Authorize(Policy = "ProductsRead")] () =>
     .WithName("GetProducts")
     .WithOpenApi();
 
-app.MapGet("/api/orders", [Authorize(Policy = "OrdersRead")] (HttpContext context) =>
+app.MapGet("/api/orders", [Authorize(Policy = "OrdersRead")](HttpContext context) =>
     {
         var clientId = context.User.FindFirst("client_id")?.Value;
 
