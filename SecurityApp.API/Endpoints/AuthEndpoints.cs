@@ -31,6 +31,10 @@ public static class AuthEndpoints
             .WithName("RevokeToken")
             .WithOpenApi();
 
+        group.MapPost("/revoke-access-token", RevokeAccessToken)
+            .WithName("RevokeAccessToken")
+            .WithOpenApi();
+
         group.MapPost("/forgot-password", ForgotPassword)
             .WithName("ForgotPassword")
             .WithOpenApi();
@@ -45,7 +49,7 @@ public static class AuthEndpoints
     private static async Task<IResult> Register(
         [FromBody] RegisterRequest request,
         UserManager<ApplicationUser> userManager,
-        IJwtTokenService tokenService,
+        IReferenceTokenService tokenService,
         ApplicationDbContext dbContext)
     {
         var existingUser = await userManager.FindByEmailAsync(request.Email);
@@ -60,7 +64,7 @@ public static class AuthEndpoints
             Email = request.Email,
             FirstName = request.FirstName,
             LastName = request.LastName,
-            EmailConfirmed = true // Auto-confirm for simplicity
+            EmailConfirmed = true
         };
 
         var result = await userManager.CreateAsync(user, request.Password);
@@ -74,13 +78,19 @@ public static class AuthEndpoints
             });
         }
 
-        var roles = await userManager.GetRolesAsync(user);
-        var accessToken = tokenService.GenerateAccessToken(user, roles);
-        var refreshToken = tokenService.GenerateRefreshToken();
+        var accessTokenValue = tokenService.GenerateAccessToken();
+        var refreshTokenValue = tokenService.GenerateRefreshToken();
+
+        await dbContext.AccessTokens.AddAsync(new AccessToken
+        {
+            Token = accessTokenValue,
+            UserId = user.Id,
+            ExpiresAt = DateTime.UtcNow.AddMinutes(60)
+        });
 
         await dbContext.RefreshTokens.AddAsync(new RefreshToken
         {
-            Token = refreshToken,
+            Token = refreshTokenValue,
             UserId = user.Id,
             ExpiresAt = DateTime.UtcNow.AddDays(7)
         });
@@ -89,8 +99,8 @@ public static class AuthEndpoints
 
         return Results.Ok(new AuthResponse
         {
-            AccessToken = accessToken,
-            RefreshToken = refreshToken,
+            AccessToken = accessTokenValue,
+            RefreshToken = refreshTokenValue,
             ExpiresIn = 3600
         });
     }
@@ -99,7 +109,7 @@ public static class AuthEndpoints
         [FromBody] LoginRequest request,
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager,
-        IJwtTokenService tokenService,
+        IReferenceTokenService tokenService,
         ApplicationDbContext dbContext)
     {
         var user = await userManager.FindByEmailAsync(request.Email);
@@ -120,13 +130,19 @@ public static class AuthEndpoints
             return Results.Unauthorized();
         }
 
-        var roles = await userManager.GetRolesAsync(user);
-        var accessToken = tokenService.GenerateAccessToken(user, roles);
-        var refreshToken = tokenService.GenerateRefreshToken();
+        var accessTokenValue = tokenService.GenerateAccessToken();
+        var refreshTokenValue = tokenService.GenerateRefreshToken();
+
+        await dbContext.AccessTokens.AddAsync(new AccessToken
+        {
+            Token = accessTokenValue,
+            UserId = user.Id,
+            ExpiresAt = DateTime.UtcNow.AddMinutes(60)
+        });
 
         await dbContext.RefreshTokens.AddAsync(new RefreshToken
         {
-            Token = refreshToken,
+            Token = refreshTokenValue,
             UserId = user.Id,
             ExpiresAt = DateTime.UtcNow.AddDays(7)
         });
@@ -135,29 +151,27 @@ public static class AuthEndpoints
 
         return Results.Ok(new AuthResponse
         {
-            AccessToken = accessToken,
-            RefreshToken = refreshToken,
+            AccessToken = accessTokenValue,
+            RefreshToken = refreshTokenValue,
             ExpiresIn = 3600
         });
     }
 
     private static async Task<IResult> RefreshToken(
         [FromBody] RefreshTokenRequest request,
-        IJwtTokenService tokenService,
+        IReferenceTokenService tokenService,
         UserManager<ApplicationUser> userManager,
         ApplicationDbContext dbContext)
     {
-        var principal = tokenService.GetPrincipalFromExpiredToken(request.AccessToken);
-        if (principal is null)
+        var storedAccessToken = await dbContext.AccessTokens
+            .FirstOrDefaultAsync(at => at.Token == request.AccessToken);
+
+        if (storedAccessToken is null)
         {
             return Results.BadRequest(new { Message = "Invalid access token" });
         }
 
-        var userId = principal.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
-        if (string.IsNullOrEmpty(userId))
-        {
-            return Results.BadRequest(new { Message = "Invalid token claims" });
-        }
+        var userId = storedAccessToken.UserId;
 
         var storedRefreshToken = await dbContext.RefreshTokens
             .FirstOrDefaultAsync(rt => rt.Token == request.RefreshToken && rt.UserId == userId);
@@ -173,14 +187,22 @@ public static class AuthEndpoints
             return Results.BadRequest(new { Message = "User not found" });
         }
 
-        var roles = await userManager.GetRolesAsync(user);
-        var newAccessToken = tokenService.GenerateAccessToken(user, roles);
-        var newRefreshToken = tokenService.GenerateRefreshToken();
+        var newAccessTokenValue = tokenService.GenerateAccessToken();
+        var newRefreshTokenValue = tokenService.GenerateRefreshToken();
 
+        storedAccessToken.IsRevoked = true;
         storedRefreshToken.IsRevoked = true;
+
+        await dbContext.AccessTokens.AddAsync(new AccessToken
+        {
+            Token = newAccessTokenValue,
+            UserId = user.Id,
+            ExpiresAt = DateTime.UtcNow.AddMinutes(60)
+        });
+
         await dbContext.RefreshTokens.AddAsync(new RefreshToken
         {
-            Token = newRefreshToken,
+            Token = newRefreshTokenValue,
             UserId = user.Id,
             ExpiresAt = DateTime.UtcNow.AddDays(7)
         });
@@ -189,8 +211,8 @@ public static class AuthEndpoints
 
         return Results.Ok(new AuthResponse
         {
-            AccessToken = newAccessToken,
-            RefreshToken = newRefreshToken,
+            AccessToken = newAccessTokenValue,
+            RefreshToken = newRefreshTokenValue,
             ExpiresIn = 3600
         });
     }
@@ -210,7 +232,25 @@ public static class AuthEndpoints
         refreshToken.IsRevoked = true;
         await dbContext.SaveChangesAsync();
 
-        return Results.Ok(new { Message = "Token revoked successfully" });
+        return Results.Ok(new { Message = "Refresh token revoked successfully" });
+    }
+
+    private static async Task<IResult> RevokeAccessToken(
+        [FromBody] RevokeAccessTokenRequest request,
+        ApplicationDbContext dbContext)
+    {
+        var accessToken = await dbContext.AccessTokens
+            .FirstOrDefaultAsync(at => at.Token == request.AccessToken);
+
+        if (accessToken is null)
+        {
+            return Results.NotFound(new { Message = "Access token not found" });
+        }
+
+        accessToken.IsRevoked = true;
+        await dbContext.SaveChangesAsync();
+
+        return Results.Ok(new { Message = "Access token revoked successfully" });
     }
 
     private static async Task<IResult> ForgotPassword(

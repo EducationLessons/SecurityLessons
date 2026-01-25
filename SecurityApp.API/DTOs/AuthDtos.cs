@@ -68,3 +68,9 @@ public record ResetPasswordRequest
     [MinLength(8)]
     public string NewPassword { get; init; } = string.Empty;
 }
+
+public record RevokeAccessTokenRequest
+{
+    [Required]
+    public string AccessToken { get; init; } = string.Empty;
+}
