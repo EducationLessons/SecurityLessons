@@ -31,6 +31,14 @@ public static class AuthEndpoints
             .WithName("RevokeToken")
             .WithOpenApi();
 
+        group.MapPost("/forgot-password", ForgotPassword)
+            .WithName("ForgotPassword")
+            .WithOpenApi();
+
+        group.MapPost("/reset-password", ResetPassword)
+            .WithName("ResetPassword")
+            .WithOpenApi();
+
         return app;
     }
 
@@ -203,5 +211,59 @@ public static class AuthEndpoints
         await dbContext.SaveChangesAsync();
 
         return Results.Ok(new { Message = "Token revoked successfully" });
+    }
+
+    private static async Task<IResult> ForgotPassword(
+        [FromBody] ForgotPasswordRequest request,
+        UserManager<ApplicationUser> userManager)
+    {
+        var user = await userManager.FindByEmailAsync(request.Email);
+        if (user is null)
+        {
+            // Don't reveal that the user does not exist
+            return Results.Ok(new ForgotPasswordResponse
+            {
+                Message = "If the email exists, a password reset link has been sent."
+            });
+        }
+
+        var resetToken = await userManager.GeneratePasswordResetTokenAsync(user);
+
+        // TODO: Send email with reset token
+        // For development, you can log the token or return it
+        // In production, send it via email service
+        // Example: await emailService.SendPasswordResetEmailAsync(user.Email, resetToken);
+
+        // For development purposes only - remove in production
+        Console.WriteLine($"Password Reset Token for {user.Email}: {resetToken}");
+
+        return Results.Ok(new ForgotPasswordResponse
+        {
+            Message = "If the email exists, a password reset link has been sent."
+        });
+    }
+
+    private static async Task<IResult> ResetPassword(
+        [FromBody] ResetPasswordRequest request,
+        UserManager<ApplicationUser> userManager)
+    {
+        var user = await userManager.FindByEmailAsync(request.Email);
+        if (user is null)
+        {
+            return Results.BadRequest(new { Message = "Invalid password reset request" });
+        }
+
+        var result = await userManager.ResetPasswordAsync(user, request.ResetToken, request.NewPassword);
+
+        if (!result.Succeeded)
+        {
+            return Results.BadRequest(new
+            {
+                Message = "Password reset failed",
+                Errors = result.Errors.Select(e => e.Description)
+            });
+        }
+
+        return Results.Ok(new { Message = "Password has been reset successfully" });
     }
 }

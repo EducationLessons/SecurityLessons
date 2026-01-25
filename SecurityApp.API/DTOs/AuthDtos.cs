@@ -42,3 +42,29 @@ public record RefreshTokenRequest
     [Required]
     public string RefreshToken { get; init; } = string.Empty;
 }
+
+public record ForgotPasswordRequest
+{
+    [Required]
+    [EmailAddress]
+    public string Email { get; init; } = string.Empty;
+}
+
+public record ForgotPasswordResponse
+{
+    public string Message { get; init; } = string.Empty;
+}
+
+public record ResetPasswordRequest
+{
+    [Required]
+    [EmailAddress]
+    public string Email { get; init; } = string.Empty;
+
+    [Required]
+    public string ResetToken { get; init; } = string.Empty;
+
+    [Required]
+    [MinLength(8)]
+    public string NewPassword { get; init; } = string.Empty;
+}
