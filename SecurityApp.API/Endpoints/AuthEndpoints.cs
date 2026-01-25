@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SecurityApp.API.Data;
 using SecurityApp.API.DTOs;
+using SecurityApp.API.Extensions;
 using SecurityApp.API.Models;
 using SecurityApp.API.Services;
 
@@ -44,6 +45,7 @@ public static class AuthEndpoints
 
     private static async Task<IResult> Register(
         [FromBody] RegisterRequest request,
+        HttpContext httpContext,
         UserManager<ApplicationUser> userManager,
         IJwtTokenService tokenService,
         ApplicationDbContext dbContext)
@@ -75,7 +77,8 @@ public static class AuthEndpoints
         }
 
         var roles = await userManager.GetRolesAsync(user);
-        var accessToken = tokenService.GenerateAccessToken(user, roles);
+        var clientIp = httpContext.GetClientIpAddress();
+        var accessToken = tokenService.GenerateAccessToken(user, roles, clientIp);
         var refreshToken = tokenService.GenerateRefreshToken();
 
         await dbContext.RefreshTokens.AddAsync(new RefreshToken
@@ -97,6 +100,7 @@ public static class AuthEndpoints
 
     private static async Task<IResult> Login(
         [FromBody] LoginRequest request,
+        HttpContext httpContext,
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager,
         IJwtTokenService tokenService,
@@ -121,7 +125,8 @@ public static class AuthEndpoints
         }
 
         var roles = await userManager.GetRolesAsync(user);
-        var accessToken = tokenService.GenerateAccessToken(user, roles);
+        var clientIp = httpContext.GetClientIpAddress();
+        var accessToken = tokenService.GenerateAccessToken(user, roles, clientIp);
         var refreshToken = tokenService.GenerateRefreshToken();
 
         await dbContext.RefreshTokens.AddAsync(new RefreshToken
@@ -143,6 +148,7 @@ public static class AuthEndpoints
 
     private static async Task<IResult> RefreshToken(
         [FromBody] RefreshTokenRequest request,
+        HttpContext httpContext,
         IJwtTokenService tokenService,
         UserManager<ApplicationUser> userManager,
         ApplicationDbContext dbContext)
@@ -174,7 +180,8 @@ public static class AuthEndpoints
         }
 
         var roles = await userManager.GetRolesAsync(user);
-        var newAccessToken = tokenService.GenerateAccessToken(user, roles);
+        var clientIp = httpContext.GetClientIpAddress();
+        var newAccessToken = tokenService.GenerateAccessToken(user, roles, clientIp);
         var newRefreshToken = tokenService.GenerateRefreshToken();
 
         storedRefreshToken.IsRevoked = true;
