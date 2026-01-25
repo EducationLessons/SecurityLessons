@@ -117,8 +117,9 @@ public static class AuthEndpoints
         }
 
         var roles = await userManager.GetRolesAsync(user);
-        var clientIp = httpContext.GetClientIpAddress();
-        var accessToken = tokenService.GenerateAccessToken(user, roles, clientIp);
+        var clientIpHash = httpContext.GetClientIpAddressHash();
+        var userAgentHash = httpContext.GetUserAgentHash();
+        var accessToken = tokenService.GenerateAccessToken(user, roles, clientIpHash, userAgentHash);
         var refreshToken = tokenService.GenerateRefreshToken();
 
         await dbContext.RefreshTokens.AddAsync(new RefreshToken
@@ -165,8 +166,9 @@ public static class AuthEndpoints
         }
 
         var roles = await userManager.GetRolesAsync(user);
-        var clientIp = httpContext.GetClientIpAddress();
-        var accessToken = tokenService.GenerateAccessToken(user, roles, clientIp);
+        var clientIpHash = httpContext.GetClientIpAddressHash();
+        var userAgentHash = httpContext.GetUserAgentHash();
+        var accessToken = tokenService.GenerateAccessToken(user, roles, clientIpHash, userAgentHash);
         var refreshToken = tokenService.GenerateRefreshToken();
 
         await dbContext.RefreshTokens.AddAsync(new RefreshToken
@@ -220,8 +222,9 @@ public static class AuthEndpoints
         }
 
         var roles = await userManager.GetRolesAsync(user);
-        var clientIp = httpContext.GetClientIpAddress();
-        var newAccessToken = tokenService.GenerateAccessToken(user, roles, clientIp);
+        var clientIpHash = httpContext.GetClientIpAddressHash();
+        var userAgentHash = httpContext.GetUserAgentHash();
+        var newAccessToken = tokenService.GenerateAccessToken(user, roles, clientIpHash, userAgentHash);
         var newRefreshToken = tokenService.GenerateRefreshToken();
 
         storedRefreshToken.IsRevoked = true;

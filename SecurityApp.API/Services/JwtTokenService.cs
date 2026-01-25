@@ -11,7 +11,7 @@ namespace SecurityApp.API.Services;
 
 public interface IJwtTokenService
 {
-    string GenerateAccessToken(ApplicationUser user, IList<string> roles, string clientIpAddress);
+    string GenerateAccessToken(ApplicationUser user, IList<string> roles, string clientIpHash, string userAgentHash);
     string GenerateRefreshToken();
     ClaimsPrincipal? GetPrincipalFromExpiredToken(string token);
 }
@@ -25,7 +25,7 @@ public class JwtTokenService : IJwtTokenService
         _jwtOptions = jwtOptions.Value;
     }
 
-    public string GenerateAccessToken(ApplicationUser user, IList<string> roles, string clientIpAddress)
+    public string GenerateAccessToken(ApplicationUser user, IList<string> roles, string clientIpHash, string userAgentHash)
     {
         var claims = new List<Claim>
         {
@@ -35,7 +35,8 @@ public class JwtTokenService : IJwtTokenService
             new(JwtRegisteredClaimNames.Sub, user.Id),
             new(JwtRegisteredClaimNames.Email, user.Email!),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new("client_ip", clientIpAddress)
+            new("client_ip_hash", clientIpHash),
+            new("user_agent_hash", userAgentHash)
         };
 
         if (!string.IsNullOrWhiteSpace(user.FirstName))

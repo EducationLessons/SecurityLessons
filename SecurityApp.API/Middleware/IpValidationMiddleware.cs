@@ -1,4 +1,6 @@
 using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace SecurityApp.API.Middleware;
 
@@ -15,13 +17,14 @@ public class IpValidationMiddleware
     {
         if (context.User.Identity?.IsAuthenticated == true)
         {
-            var tokenIpClaim = context.User.FindFirst("client_ip")?.Value;
+            var tokenIpHashClaim = context.User.FindFirst("client_ip_hash")?.Value;
 
-            if (!string.IsNullOrEmpty(tokenIpClaim))
+            if (!string.IsNullOrEmpty(tokenIpHashClaim))
             {
                 var currentIp = GetClientIpAddress(context);
+                var currentIpHash = ComputeSha256Hash(currentIp);
 
-                if (tokenIpClaim != currentIp)
+                if (tokenIpHashClaim != currentIpHash)
                 {
                     context.Response.StatusCode = StatusCodes.Status401Unauthorized;
                     await context.Response.WriteAsJsonAsync(new
@@ -51,5 +54,11 @@ public class IpValidationMiddleware
         }
 
         return context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+    }
+
+    private static string ComputeSha256Hash(string input)
+    {
+        var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(input));
+        return Convert.ToHexString(bytes).ToLowerInvariant();
     }
 }
