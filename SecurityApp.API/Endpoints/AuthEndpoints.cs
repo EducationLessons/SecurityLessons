@@ -1,0 +1,207 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using SecurityApp.API.Data;
+using SecurityApp.API.DTOs;
+using SecurityApp.API.Models;
+using SecurityApp.API.Services;
+
+namespace SecurityApp.API.Endpoints;
+
+public static class AuthEndpoints
+{
+    public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/api/auth").WithTags("Authentication");
+
+        group.MapPost("/register", Register)
+            .WithName("Register")
+            .WithOpenApi();
+
+        group.MapPost("/login", Login)
+            .WithName("Login")
+            .WithOpenApi();
+
+        group.MapPost("/refresh", RefreshToken)
+            .WithName("RefreshToken")
+            .WithOpenApi();
+
+        group.MapPost("/revoke", RevokeToken)
+            .RequireAuthorization()
+            .WithName("RevokeToken")
+            .WithOpenApi();
+
+        return app;
+    }
+
+    private static async Task<IResult> Register(
+        [FromBody] RegisterRequest request,
+        UserManager<ApplicationUser> userManager,
+        IJwtTokenService tokenService,
+        ApplicationDbContext dbContext)
+    {
+        var existingUser = await userManager.FindByEmailAsync(request.Email);
+        if (existingUser is not null)
+        {
+            return Results.BadRequest(new { Message = "User with this email already exists" });
+        }
+
+        var user = new ApplicationUser
+        {
+            UserName = request.Email,
+            Email = request.Email,
+            FirstName = request.FirstName,
+            LastName = request.LastName,
+            EmailConfirmed = true // Auto-confirm for simplicity
+        };
+
+        var result = await userManager.CreateAsync(user, request.Password);
+
+        if (!result.Succeeded)
+        {
+            return Results.BadRequest(new
+            {
+                Message = "Registration failed",
+                Errors = result.Errors.Select(e => e.Description)
+            });
+        }
+
+        var roles = await userManager.GetRolesAsync(user);
+        var accessToken = tokenService.GenerateAccessToken(user, roles);
+        var refreshToken = tokenService.GenerateRefreshToken();
+
+        await dbContext.RefreshTokens.AddAsync(new RefreshToken
+        {
+            Token = refreshToken,
+            UserId = user.Id,
+            ExpiresAt = DateTime.UtcNow.AddDays(7)
+        });
+
+        await dbContext.SaveChangesAsync();
+
+        return Results.Ok(new AuthResponse
+        {
+            AccessToken = accessToken,
+            RefreshToken = refreshToken,
+            ExpiresIn = 3600
+        });
+    }
+
+    private static async Task<IResult> Login(
+        [FromBody] LoginRequest request,
+        UserManager<ApplicationUser> userManager,
+        SignInManager<ApplicationUser> signInManager,
+        IJwtTokenService tokenService,
+        ApplicationDbContext dbContext)
+    {
+        var user = await userManager.FindByEmailAsync(request.Email);
+        if (user is null)
+        {
+            return Results.Unauthorized();
+        }
+
+        var result = await signInManager.CheckPasswordSignInAsync(user, request.Password, lockoutOnFailure: true);
+
+        if (result.IsLockedOut)
+        {
+            return Results.BadRequest(new { Message = "Account is locked out" });
+        }
+
+        if (!result.Succeeded)
+        {
+            return Results.Unauthorized();
+        }
+
+        var roles = await userManager.GetRolesAsync(user);
+        var accessToken = tokenService.GenerateAccessToken(user, roles);
+        var refreshToken = tokenService.GenerateRefreshToken();
+
+        await dbContext.RefreshTokens.AddAsync(new RefreshToken
+        {
+            Token = refreshToken,
+            UserId = user.Id,
+            ExpiresAt = DateTime.UtcNow.AddDays(7)
+        });
+
+        await dbContext.SaveChangesAsync();
+
+        return Results.Ok(new AuthResponse
+        {
+            AccessToken = accessToken,
+            RefreshToken = refreshToken,
+            ExpiresIn = 3600
+        });
+    }
+
+    private static async Task<IResult> RefreshToken(
+        [FromBody] RefreshTokenRequest request,
+        IJwtTokenService tokenService,
+        UserManager<ApplicationUser> userManager,
+        ApplicationDbContext dbContext)
+    {
+        var principal = tokenService.GetPrincipalFromExpiredToken(request.AccessToken);
+        if (principal is null)
+        {
+            return Results.BadRequest(new { Message = "Invalid access token" });
+        }
+
+        var userId = principal.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Results.BadRequest(new { Message = "Invalid token claims" });
+        }
+
+        var storedRefreshToken = await dbContext.RefreshTokens
+            .FirstOrDefaultAsync(rt => rt.Token == request.RefreshToken && rt.UserId == userId);
+
+        if (storedRefreshToken is null || storedRefreshToken.IsRevoked || storedRefreshToken.ExpiresAt < DateTime.UtcNow)
+        {
+            return Results.BadRequest(new { Message = "Invalid or expired refresh token" });
+        }
+
+        var user = await userManager.FindByIdAsync(userId);
+        if (user is null)
+        {
+            return Results.BadRequest(new { Message = "User not found" });
+        }
+
+        var roles = await userManager.GetRolesAsync(user);
+        var newAccessToken = tokenService.GenerateAccessToken(user, roles);
+        var newRefreshToken = tokenService.GenerateRefreshToken();
+
+        storedRefreshToken.IsRevoked = true;
+        await dbContext.RefreshTokens.AddAsync(new RefreshToken
+        {
+            Token = newRefreshToken,
+            UserId = user.Id,
+            ExpiresAt = DateTime.UtcNow.AddDays(7)
+        });
+
+        await dbContext.SaveChangesAsync();
+
+        return Results.Ok(new AuthResponse
+        {
+            AccessToken = newAccessToken,
+            RefreshToken = newRefreshToken,
+            ExpiresIn = 3600
+        });
+    }
+
+    private static async Task<IResult> RevokeToken(
+        [FromBody] RefreshTokenRequest request,
+        ApplicationDbContext dbContext)
+    {
+        var refreshToken = await dbContext.RefreshTokens
+            .FirstOrDefaultAsync(rt => rt.Token == request.RefreshToken);
+
+        if (refreshToken is null)
+        {
+            return Results.NotFound(new { Message = "Token not found" });
+        }
+
+        refreshToken.IsRevoked = true;
+        await dbContext.SaveChangesAsync();
+
+        return Results.Ok(new { Message = "Token revoked successfully" });
+    }
+}
