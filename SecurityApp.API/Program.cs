@@ -19,37 +19,41 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 
 var jwtOptions = builder.Configuration.GetSection("Jwt").Get<JwtOptions>();
 
+ArgumentNullException.ThrowIfNull(jwtOptions, "JWT configuration is missing");
 
-// Validate RSA keys and provide helpful error message
+// Load RSA keys for token signing and validation
 RsaSecurityKey securityKey;
-try
+
+if (string.IsNullOrWhiteSpace(jwtOptions.PublicKey) || string.IsNullOrWhiteSpace(jwtOptions.PrivateKey))
 {
-    // Load RSA public key for token validation
+    Console.WriteLine("\n??  WARNING: RSA keys are not configured!");
+    Console.WriteLine("???????????????????????????????????????????????????????????");
+    Console.WriteLine("\n?? To generate and configure keys:");
+    Console.WriteLine("   1. Ensure app is running");
+    Console.WriteLine("   2. POST http://localhost:5292/api/keys/generate");
+    Console.WriteLine("   3. Copy keys to User Secrets:");
+    Console.WriteLine("      dotnet user-secrets init");
+    Console.WriteLine("      dotnet user-secrets set \"Jwt:PrivateKey\" \"<key>\"");
+    Console.WriteLine("      dotnet user-secrets set \"Jwt:PublicKey\" \"<key>\"");
+    Console.WriteLine("   4. Restart the application");
+    Console.WriteLine("\n??  Token generation will NOT work without valid keys!");
+    Console.WriteLine("???????????????????????????????????????????????????????????\n");
+    
+    // Create a dummy key to allow app startup (endpoints will fail gracefully)
+    var rsa = RSA.Create(2048);
+    securityKey = new RsaSecurityKey(rsa);
+}
+else
+{
     var rsa = RSA.Create();
     rsa.ImportFromPem(jwtOptions.PublicKey);
     securityKey = new RsaSecurityKey(rsa);
-
-    // Validate that private key also works (for token generation)
+    
+    // Validate private key exists and is loadable
     var rsaPrivate = RSA.Create();
     rsaPrivate.ImportFromPem(jwtOptions.PrivateKey);
-
-    Console.WriteLine("? RSA keys loaded successfully");
-}
-catch (ArgumentException ex)
-{
-
-        var (privateKey, publicKey) = SecurityApp.API.Helpers.RsaKeyGenerator.GenerateKeyPair();
-
-
-        // Use the generated keys for this session
-        jwtOptions.PrivateKey = privateKey;
-        jwtOptions.PublicKey = publicKey;
-
-        var rsa = RSA.Create();
-        rsa.ImportFromPem(publicKey);
-        securityKey = new RsaSecurityKey(rsa);
     
- 
+    Console.WriteLine("? RSA keys loaded successfully");
 }
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
