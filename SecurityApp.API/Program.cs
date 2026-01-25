@@ -52,24 +52,75 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 
 // Add JWT Bearer Authentication
 builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
     {
-        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-    })
-    .AddJwtBearer( options =>
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = jwtOptions.Issuer,
+        ValidAudience = jwtOptions.Audience,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey)),
+        ClockSkew = TimeSpan.Zero
+    };
+
+    options.Events = new JwtBearerEvents
     {
-        options.TokenValidationParameters = new TokenValidationParameters
+        OnAuthenticationFailed = context =>
         {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = jwtOptions.Issuer,
-            ValidAudience = jwtOptions.Audience,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey)),
-            ClockSkew = TimeSpan.Zero
-        };
-    });
+            var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>();
+            
+            if (context.Exception is SecurityTokenExpiredException)
+            {
+                logger.LogWarning("Token expired at {ExpiredTime}", 
+                    ((SecurityTokenExpiredException)context.Exception).Expires);
+                context.Response.Headers.Append("Token-Expired", "true");
+            }
+            else if (context.Exception is SecurityTokenInvalidIssuerException)
+            {
+                logger.LogWarning("Invalid Issuer: {Message}", context.Exception.Message);
+                context.Response.Headers.Append("Token-Error", "Invalid Issuer");
+            }
+            else if (context.Exception is SecurityTokenInvalidAudienceException)
+            {
+                logger.LogWarning("Invalid Audience: {Message}", context.Exception.Message);
+                context.Response.Headers.Append("Token-Error", "Invalid Audience");
+            }
+            else if (context.Exception is SecurityTokenInvalidSignatureException)
+            {
+                logger.LogWarning("Invalid Signature: {Message}", context.Exception.Message);
+                context.Response.Headers.Append("Token-Error", "Invalid Signature");
+            }
+            else
+            {
+                logger.LogError(context.Exception, "Authentication failed: {Message}", context.Exception.Message);
+                context.Response.Headers.Append("Token-Error", context.Exception.GetType().Name);
+            }
+
+            return Task.CompletedTask;
+        },
+        OnTokenValidated = context =>
+        {
+            var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>();
+            var userEmail = context.Principal?.Identity?.Name;
+            logger.LogInformation("Token validated successfully for user: {UserEmail}", userEmail);
+            return Task.CompletedTask;
+        },
+        OnChallenge = context =>
+        {
+            var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>();
+            logger.LogWarning("Authentication challenge. Error: {Error}, ErrorDescription: {ErrorDescription}", 
+                context.Error, context.ErrorDescription);
+            return Task.CompletedTask;
+        }
+    };
+});
 
 // Add Authorization
 builder.Services.AddAuthorization();
@@ -88,12 +139,15 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Add JWT Validation Details Middleware (before authentication to see token details)
+app.UseMiddleware<JwtValidationDetailsMiddleware>();
+
 // Add Authentication & Authorization middleware
 app.UseAuthentication();
 app.UseAuthorization();
 
 // Add IP Validation Middleware (after authentication)
-//app.UseMiddleware<IpValidationMiddleware>();
+app.UseMiddleware<IpValidationMiddleware>();
 
 // Map Custom Auth Endpoints
 app.MapAuthEndpoints();

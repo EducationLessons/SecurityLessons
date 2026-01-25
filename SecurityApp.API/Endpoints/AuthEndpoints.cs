@@ -40,7 +40,47 @@ public static class AuthEndpoints
             .WithName("ResetPassword")
             .WithOpenApi();
 
+        group.MapGet("/validate-token", ValidateToken)
+            .RequireAuthorization()
+            .WithName("ValidateToken")
+            .WithOpenApi();
+
         return app;
+    }
+
+    private static IResult ValidateToken(HttpContext httpContext)
+    {
+        var authHeader = httpContext.Request.Headers.Authorization.FirstOrDefault();
+        
+        if (string.IsNullOrEmpty(authHeader) || !authHeader.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
+        {
+            return Results.BadRequest(new { Message = "No bearer token provided" });
+        }
+
+        var token = authHeader["Bearer ".Length..].Trim();
+        var handler = new System.IdentityModel.Tokens.Jwt.JwtSecurityTokenHandler();
+        
+        try
+        {
+            var jwtToken = handler.ReadJwtToken(token);
+            var now = DateTime.UtcNow;
+            
+            return Results.Ok(new
+            {
+                Issuer = jwtToken.Issuer,
+                Audiences = jwtToken.Audiences,
+                ValidFrom = jwtToken.ValidFrom,
+                ValidTo = jwtToken.ValidTo,
+                CurrentTime = now,
+                IsExpired = now > jwtToken.ValidTo,
+                TimeUntilExpiry = jwtToken.ValidTo - now,
+                Claims = jwtToken.Claims.Select(c => new { c.Type, c.Value })
+            });
+        }
+        catch (Exception ex)
+        {
+            return Results.BadRequest(new { Message = "Invalid token format", Error = ex.Message });
+        }
     }
 
     private static async Task<IResult> Register(
