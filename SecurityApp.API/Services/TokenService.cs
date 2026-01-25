@@ -4,7 +4,7 @@ using SecurityApp.API.Models;
 using SecurityApp.API.Options;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using System.Text;
+using System.Security.Cryptography;
 
 namespace SecurityApp.API.Services;
 
@@ -33,7 +33,6 @@ public class TokenService : ITokenService
         return client is not null;
     }
 
-
     public TokenResponse? GenerateToken(string clientId)
     {
         var client = _oauthOptions.Clients.FirstOrDefault(c => c.ClientId == clientId);
@@ -42,14 +41,18 @@ public class TokenService : ITokenService
             return null;
         }
 
-        var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtOptions.SecretKey));
-        var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
+        // Load RSA private key for signing
+        var rsa = RSA.Create();
+        rsa.ImportFromPem(_jwtOptions.PrivateKey);
+        
+        var securityKey = new RsaSecurityKey(rsa);
+        var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.RsaSha256);
 
         var claims = new List<Claim>
         {
-            new Claim(JwtRegisteredClaimNames.Sub, clientId),
-            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new Claim("client_id", clientId)
+            new(JwtRegisteredClaimNames.Sub, clientId),
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new("client_id", clientId)
         };
 
         foreach (var scope in client.Scopes)

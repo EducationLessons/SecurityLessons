@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using SecurityApp.API.Models;
 using SecurityApp.API.Options;
 using SecurityApp.API.Services;
-using System.Text;
+using System.Security.Cryptography;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +19,11 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 var jwtOptions = builder.Configuration.GetSection("Jwt").Get<JwtOptions>();
 ArgumentNullException.ThrowIfNull(jwtOptions);
 
+// Load RSA public key for token validation
+var rsa = RSA.Create();
+rsa.ImportFromPem(jwtOptions.PublicKey);
+var securityKey = new RsaSecurityKey(rsa);
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -29,7 +35,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             ValidIssuer = jwtOptions.Issuer,
             ValidAudience = jwtOptions.Audience,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey)),
+            IssuerSigningKey = securityKey,
             ClockSkew = TimeSpan.Zero
         };
 
@@ -74,6 +80,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                                 logger.LogInformation("Token Expires: {Expires}", jwtToken.ValidTo);
                                 logger.LogInformation("Current UTC: {Now}", DateTime.UtcNow);
                                 logger.LogInformation("Is Expired: {IsExpired}", jwtToken.ValidTo < DateTime.UtcNow);
+                                logger.LogInformation("Signature Algorithm: {Algorithm}", jwtToken.SignatureAlgorithm);
                             }
                         }
                         catch (Exception ex)
@@ -94,7 +101,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             OnTokenValidated = context =>
             {
                 var logger = context.HttpContext.RequestServices.GetRequiredService<ILogger<Program>>();
-                logger.LogInformation("=== JWT Token Validated Successfully ===");
+                logger.LogInformation("=== JWT Token Validated Successfully (RSA) ===");
 
                 if (context.Principal?.Identity is not null)
                 {
@@ -136,12 +143,14 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                         logger.LogError("  - Valid From: {ValidFrom}", jwtToken.ValidFrom);
                         logger.LogError("  - Valid To: {ValidTo}", jwtToken.ValidTo);
                         logger.LogError("  - Is Expired: {IsExpired}", jwtToken.ValidTo < DateTime.UtcNow);
+                        logger.LogError("  - Signature Algorithm: {Algorithm}", jwtToken.SignatureAlgorithm);
 
                         logger.LogError("Expected Configuration:");
                         logger.LogError("  - Expected Issuer: {ExpectedIssuer}",
                             options.TokenValidationParameters.ValidIssuer);
                         logger.LogError("  - Expected Audience: {ExpectedAudience}",
                             options.TokenValidationParameters.ValidAudience);
+                        logger.LogError("  - Expected Algorithm: RS256");
                     }
                     catch (Exception ex)
                     {
@@ -243,6 +252,116 @@ app.MapPost("/oauth/token", (TokenRequest request, ITokenService tokenService) =
     })
     .WithName("GetToken")
     .WithOpenApi();
+
+// ========================================================================
+// PUBLIC KEY ENDPOINT (Safe - Production)
+// ========================================================================
+// This endpoint exposes the public key for token verification.
+// Similar to JWKS (JSON Web Key Set) endpoint used by OAuth providers.
+// Safe to expose publicly - only contains the public key.
+// ========================================================================
+
+app.MapGet("/.well-known/jwks", (IOptions<JwtOptions> jwtOptions) =>
+    {
+        var options = jwtOptions.Value;
+        
+        return Results.Ok(new
+        {
+            keys = new[]
+            {
+                new
+                {
+                    kty = "RSA",
+                    use = "sig",
+                    alg = "RS256",
+                    kid = "default",
+                    pem = options.PublicKey
+                }
+            }
+        });
+    })
+    .WithName("GetJWKS")
+    .WithOpenApi()
+    .WithSummary("Get public key for JWT verification (JWKS endpoint)")
+    .WithDescription("Returns the public key in JWK format. Safe to expose publicly.");
+
+app.MapGet("/api/keys/public", (IOptions<JwtOptions> jwtOptions) =>
+    {
+        var options = jwtOptions.Value;
+        
+        return Results.Ok(new
+        {
+            publicKey = options.PublicKey,
+            algorithm = "RS256",
+            keySize = 2048,
+            usage = "This public key can be used to verify JWT tokens issued by this server"
+        });
+    })
+    .WithName("GetPublicKey")
+    .WithOpenApi()
+    .WithSummary("Get public key for JWT verification")
+    .WithDescription("Returns the RSA public key in PEM format. Safe to expose publicly.");
+
+// ========================================================================
+// KEY GENERATION ENDPOINT (Development Only - DANGEROUS in Production!)
+// ========================================================================
+// ?? WARNING: This endpoint should ONLY be enabled in development!
+// It exposes the private key which should NEVER be shared.
+// In production, use Azure Key Vault or environment variables.
+// ========================================================================
+
+#if DEBUG
+app.MapPost("/api/keys/generate", () =>
+    {
+        var (privateKey, publicKey) = SecurityApp.API.Helpers.RsaKeyGenerator.GenerateKeyPair();
+        
+        return Results.Ok(new
+        {
+            warning = "?? NEVER expose private key in production! Use User Secrets or Key Vault.",
+            privateKey = privateKey,
+            publicKey = publicKey,
+            algorithm = "RS256",
+            keySize = 2048,
+            instructions = new
+            {
+                userSecrets = new[]
+                {
+                    "dotnet user-secrets init",
+                    $"dotnet user-secrets set \"Jwt:PrivateKey\" \"{privateKey.Replace("\n", "\\n")}\"",
+                    $"dotnet user-secrets set \"Jwt:PublicKey\" \"{publicKey.Replace("\n", "\\n")}\""
+                },
+                appsettings = "Copy the keys above to appsettings.Development.json (NOT appsettings.json)",
+                production = "Use Azure Key Vault, AWS Secrets Manager, or environment variables"
+            }
+        });
+    })
+    .WithName("GenerateKeyPair")
+    .WithOpenApi()
+    .WithSummary("?? DEVELOPMENT ONLY: Generate new RSA key pair")
+    .WithDescription("?? WARNING: This endpoint is only available in DEBUG mode. Never use in production!");
+
+app.MapGet("/api/keys/validate", (IOptions<JwtOptions> jwtOptions) =>
+    {
+        var options = jwtOptions.Value;
+        
+        var isValid = SecurityApp.API.Helpers.RsaKeyGenerator.ValidateKeyPair(
+            options.PrivateKey, 
+            options.PublicKey);
+        
+        return Results.Ok(new
+        {
+            isValidKeyPair = isValid,
+            publicKey = options.PublicKey,
+            message = isValid 
+                ? "? Keys are valid and matching" 
+                : "? Keys are invalid or do not match"
+        });
+    })
+    .WithName("ValidateKeyPair")
+    .WithOpenApi()
+    .WithSummary("?? DEVELOPMENT ONLY: Validate RSA key pair")
+    .WithDescription("Checks if the configured private and public keys are a valid matching pair.");
+#endif
 
 app.MapGet("/api/products", [Authorize(Policy = "ProductsRead")] () =>
     {

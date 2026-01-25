@@ -1,0 +1,142 @@
+### Variables
+@baseUrl = http://localhost:5292
+
+### ============================================
+### PUBLIC KEY ENDPOINTS (Safe for Production)
+### ============================================
+
+### Get Public Key (Simple format)
+GET {{baseUrl}}/api/keys/public
+Accept: application/json
+
+### Get JWKS (OAuth 2.0 standard format)
+GET {{baseUrl}}/.well-known/jwks
+Accept: application/json
+
+### ============================================
+### KEY MANAGEMENT ENDPOINTS (Development Only)
+### ============================================
+
+### Generate New RSA Key Pair
+# WARNING: Only available in DEBUG mode
+# Returns both private and public keys
+POST {{baseUrl}}/api/keys/generate
+Accept: application/json
+
+### Validate Current Key Pair
+# Checks if configured keys are valid and matching
+GET {{baseUrl}}/api/keys/validate
+Accept: application/json
+
+### ============================================
+### OAUTH TOKEN FLOW
+### ============================================
+
+### Get Access Token (Client 1 - products.read scope)
+# @name getToken1
+POST {{baseUrl}}/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "client_credentials",
+  "client_id": "client_app_1",
+  "client_secret": "secret_12345"
+}
+
+### Get Access Token (Client 2 - orders.read scope)
+# @name getToken2
+POST {{baseUrl}}/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "client_credentials",
+  "client_id": "client_app_2",
+  "client_secret": "secret_67890"
+}
+
+### ============================================
+### PROTECTED ENDPOINTS (Require JWT)
+### ============================================
+
+### Get Products (requires products.read scope)
+GET {{baseUrl}}/api/products
+Authorization: Bearer {{getToken1.response.body.access_token}}
+
+### Get Orders (requires orders.read scope)
+GET {{baseUrl}}/api/orders
+Authorization: Bearer {{getToken2.response.body.access_token}}
+
+### ============================================
+### COMPLETE WORKFLOW EXAMPLE
+### ============================================
+
+### STEP 1: Generate new keys (Development)
+# @name generateKeys
+POST {{baseUrl}}/api/keys/generate
+
+### STEP 2: Validate keys
+GET {{baseUrl}}/api/keys/validate
+
+### STEP 3: Get public key
+GET {{baseUrl}}/api/keys/public
+
+### STEP 4: Get token
+# @name token
+POST {{baseUrl}}/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "client_credentials",
+  "client_id": "client_app_1",
+  "client_secret": "secret_12345"
+}
+
+### STEP 5: Use token to access protected resource
+GET {{baseUrl}}/api/products
+Authorization: Bearer {{token.response.body.access_token}}
+
+### ============================================
+### ERROR SCENARIOS
+### ============================================
+
+### Invalid Grant Type
+POST {{baseUrl}}/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "password",
+  "client_id": "client_app_1",
+  "client_secret": "secret_12345"
+}
+
+### Invalid Credentials
+POST {{baseUrl}}/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "client_credentials",
+  "client_id": "client_app_1",
+  "client_secret": "wrong_secret"
+}
+
+### Missing Authorization Header
+GET {{baseUrl}}/api/products
+
+### Invalid Token
+GET {{baseUrl}}/api/products
+Authorization: Bearer invalid.token.here
+
+### Wrong Scope (Client 1 trying to access orders)
+# @name wrongScope
+POST {{baseUrl}}/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "client_credentials",
+  "client_id": "client_app_1",
+  "client_secret": "secret_12345"
+}
+
+###
+GET {{baseUrl}}/api/orders
+Authorization: Bearer {{wrongScope.response.body.access_token}}

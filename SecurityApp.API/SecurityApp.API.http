@@ -1,6 +1,48 @@
 @SecurityApp.API_HostAddress = http://localhost:5292
 @token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjbGllbnRfYXBwXzEiLCJqdGkiOiIzYjJiYWQzYy1hZTlkLTQyNDMtOGYyZi05M2Q4Yzg2ZTJlNWIiLCJjbGllbnRfaWQiOiJjbGllbnRfYXBwXzEiLCJleHAiOjE3NjkyNTk4OTAsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6NTI5MiIsImF1ZCI6Imh0dHA6Ly9sb2NhbGhvc3Q6NTI5MiJ9.PYxUQdaujwbGcg4FFNoT8FQRVkfgFZzKEYvcyv0naXM
 
+### ============================================
+### RSA KEY MANAGEMENT ENDPOINTS
+### ============================================
+
+### Get Public Key (Production Safe)
+# Returns the RSA public key for JWT verification
+# This endpoint is safe to expose publicly
+GET {{SecurityApp.API_HostAddress}}/api/keys/public
+Accept: application/json
+
+###
+
+### Get JWKS (OAuth 2.0 Standard - Production Safe)
+# Returns public key in JSON Web Key Set format
+# Compatible with OAuth 2.0 / OpenID Connect standards
+GET {{SecurityApp.API_HostAddress}}/.well-known/jwks
+Accept: application/json
+
+###
+
+### Generate New RSA Key Pair (DEVELOPMENT ONLY)
+# ?? WARNING: Only available in DEBUG mode!
+# Generates a new 2048-bit RSA key pair
+# Returns both private and public keys
+# @name generateKeys
+POST {{SecurityApp.API_HostAddress}}/api/keys/generate
+Accept: application/json
+
+###
+
+### Validate Current Key Pair (DEVELOPMENT ONLY)
+# ?? WARNING: Only available in DEBUG mode!
+# Checks if configured private and public keys are valid and matching
+GET {{SecurityApp.API_HostAddress}}/api/keys/validate
+Accept: application/json
+
+###
+
+### ============================================
+### OAUTH 2.0 TOKEN FLOW
+### ============================================
+
 ### Step 1: Get Access Token (OAuth 2.0 Client Credentials)
 POST {{SecurityApp.API_HostAddress}}/oauth/token
 Content-Type: application/json
@@ -15,6 +57,7 @@ Accept: application/json
 ###
 
 ### Step 1 (Alternative): Get Access Token with Second Client
+# @name getToken2
 POST {{SecurityApp.API_HostAddress}}/oauth/token
 Content-Type: application/json
 Accept: application/json
@@ -26,6 +69,10 @@ Accept: application/json
 }
 
 ###
+
+### ============================================
+### PROTECTED ENDPOINTS
+### ============================================
 
 ### Diagnostic: Check Token Details
 # Use the token from Step 1 response or update @token variable above
@@ -49,6 +96,10 @@ Authorization: Bearer {{token}}
 Accept: application/json
 
 ###
+
+### ============================================
+### ERROR SCENARIOS
+### ============================================
 
 ### Error Test: Invalid Grant Type
 POST {{SecurityApp.API_HostAddress}}/oauth/token
@@ -76,6 +127,80 @@ Content-Type: application/json
 
 ### Error Test: Access Protected Endpoint Without Token
 GET {{SecurityApp.API_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+### ============================================
+### COMPLETE WORKFLOW EXAMPLES
+### ============================================
+
+### WORKFLOW 1: Generate and Configure New Keys (Development)
+# Step 1: Generate new RSA key pair
+# @name newKeys
+POST {{SecurityApp.API_HostAddress}}/api/keys/generate
+Accept: application/json
+
+###
+# Step 2: Validate the keys
+GET {{SecurityApp.API_HostAddress}}/api/keys/validate
+Accept: application/json
+
+###
+# Step 3: Copy keys to User Secrets
+# Run in terminal:
+# dotnet user-secrets set "Jwt:PrivateKey" "<private_key_from_step1>"
+# dotnet user-secrets set "Jwt:PublicKey" "<public_key_from_step1>"
+
+###
+
+### WORKFLOW 2: Complete OAuth Flow with Public Key Verification
+# Step 1: Get public key
+GET {{SecurityApp.API_HostAddress}}/api/keys/public
+Accept: application/json
+
+###
+# Step 2: Get access token
+# @name tokenFlow
+POST {{SecurityApp.API_HostAddress}}/oauth/token
+Content-Type: application/json
+Accept: application/json
+
+{
+  "grant_type": "client_credentials",
+  "client_id": "client_app_1",
+  "client_secret": "secret_12345"
+}
+
+###
+# Step 3: Use token to access protected resource
+GET {{SecurityApp.API_HostAddress}}/api/products
+Authorization: Bearer {{tokenFlow.response.body.access_token}}
+Accept: application/json
+
+###
+
+### WORKFLOW 3: JWKS Discovery (OAuth 2.0 Standard)
+# Step 1: Discover JWKS endpoint
+GET {{SecurityApp.API_HostAddress}}/.well-known/jwks
+Accept: application/json
+
+###
+# Step 2: Get token
+# @name jwksToken
+POST {{SecurityApp.API_HostAddress}}/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "client_credentials",
+  "client_id": "client_app_2",
+  "client_secret": "secret_67890"
+}
+
+###
+# Step 3: Use token
+GET {{SecurityApp.API_HostAddress}}/api/orders
+Authorization: Bearer {{jwksToken.response.body.access_token}}
 Accept: application/json
 
 ###
