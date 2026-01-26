@@ -182,8 +182,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization(options =>
 {
-    options.AddPolicy("ProductsRead", policy =>
-        policy.RequireClaim("scope", "products.read"));
+    options.AddPolicy("ProductsRead", policy => { policy.RequireClaim("scope", "products.read"); });
+
 
     options.AddPolicy("OrdersRead", policy =>
         policy.RequireClaim("scope", "orders.read"));
@@ -244,7 +244,7 @@ app.MapPost("/oauth/token", (TokenRequest request, ITokenService tokenService) =
     .WithName("GetToken")
     .WithOpenApi();
 
-app.MapGet("/api/products", [Authorize(Policy = "ProductsRead")] () =>
+app.MapGet("/api/products", [Authorize(Policy = "ProductsRead")]() =>
     {
         var products = new[]
         {
@@ -255,10 +255,9 @@ app.MapGet("/api/products", [Authorize(Policy = "ProductsRead")] () =>
 
         return Results.Ok(products);
     })
-    .WithName("GetProducts")
-    .WithOpenApi();
+    .WithName("GetProducts");
 
-app.MapGet("/api/orders", [Authorize(Policy = "OrdersRead")] (HttpContext context) =>
+app.MapGet("/api/orders", [Authorize(Policy = "OrdersRead")](HttpContext context) =>
     {
         var clientId = context.User.FindFirst("client_id")?.Value;
 
