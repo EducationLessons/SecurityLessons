@@ -30,7 +30,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidIssuer = jwtOptions.Issuer,
             ValidAudience = jwtOptions.Audience,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey)),
-            ClockSkew = TimeSpan.Zero
+            ClockSkew = TimeSpan.FromSeconds(60)
         };
 
         options.Events = new JwtBearerEvents
@@ -171,6 +171,20 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             }
         };
     });
+//.AddJwtBearer("branch",options =>
+// {
+//     options.TokenValidationParameters = new TokenValidationParameters
+//     {
+//         ValidateAudience = true,
+//         ValidateLifetime = true,
+//         ValidIssuer = jwtOptions.Issuer,
+//         ValidAudience = jwtOptions.Audience,
+//         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey)),
+//         ClockSkew = TimeSpan.FromSeconds(60)
+//     };
+
+
+// });
 
 builder.Services.AddAuthorization();
 

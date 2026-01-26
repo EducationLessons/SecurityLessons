@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SecurityApp.API.Middleware;
 
 namespace SecurityApp.API.Controllers;
@@ -7,6 +8,7 @@ namespace SecurityApp.API.Controllers;
 [Route("api/[controller]")]
 public class ProductsController : ControllerBase
 {
+    [Authorize]
     [HttpGet("public")]
     public IActionResult GetPublicProducts()
     {
@@ -22,7 +24,6 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("protected")]
-    [RequireApiKey]
     public IActionResult GetProtectedProducts()
     {
         return Ok(new
@@ -38,7 +39,6 @@ public class ProductsController : ControllerBase
     }
 
     [HttpPost("protected")]
-    [RequireApiKey]
     public IActionResult CreateProduct([FromBody] CreateProductRequest request)
     {
         return Ok(new
@@ -49,7 +49,6 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet("admin")]
-    [RequireApiKey]
     public IActionResult GetAdminProducts()
     {
         return Ok(new
