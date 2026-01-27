@@ -14,6 +14,8 @@ namespace SecurityApp.API.Models
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
+
+
             builder.Entity<UserDetail>().ToTable("user_detail");
 
             base.OnModelCreating(builder);
