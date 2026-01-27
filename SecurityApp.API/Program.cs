@@ -123,7 +123,18 @@ builder.Services.AddAuthentication(options =>
     });
 
 // Add Authorization
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(option =>
+{
+    //role based authorization
+
+    option.AddPolicy("adminRolePolicy", x => { x.RequireRole("admin"); });
+
+    // claim based authorization
+    option.AddPolicy("cityIstanbul", x => { x.RequireClaim("city", "istanbul"); });
+
+
+    // policy based authorization
+});
 
 // Register JWT Token Service
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
@@ -157,7 +168,7 @@ app.MapAuthEndpoints();
 
 // Test endpoint
 app.MapGet("/api/test-auth", () => "You are authenticated!")
-    .RequireAuthorization()
+    .RequireAuthorization(policyNames: "adminRolePolicy")
     .WithTags("Test");
 
 app.Run();

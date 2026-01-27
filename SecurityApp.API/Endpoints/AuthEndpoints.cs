@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using SecurityApp.API.Data;
 using SecurityApp.API.DTOs;
 using SecurityApp.API.Extensions;
@@ -14,6 +15,11 @@ public static class AuthEndpoints
     public static IEndpointRouteBuilder MapAuthEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/auth").WithTags("Authentication");
+
+        group.MapPost("/create-role", CreateRole)
+            .WithName("create-role")
+            .WithOpenApi();
+
 
         group.MapPost("/register", Register)
             .WithName("Register")
@@ -143,6 +149,7 @@ public static class AuthEndpoints
         [FromBody] LoginRequest request,
         HttpContext httpContext,
         UserManager<ApplicationUser> userManager,
+        RoleManager<IdentityRole> roleManager,
         SignInManager<ApplicationUser> signInManager,
         IJwtTokenService tokenService,
         ApplicationDbContext dbContext)
@@ -164,6 +171,9 @@ public static class AuthEndpoints
         {
             return Results.Unauthorized();
         }
+
+        var claims = userManager.GetClaimsAsync(user);
+
 
         var roles = await userManager.GetRolesAsync(user);
         var clientIpHash = httpContext.GetClientIpAddressHash();
@@ -315,5 +325,23 @@ public static class AuthEndpoints
         }
 
         return Results.Ok(new { Message = "Password has been reset successfully" });
+    }
+
+
+    private static async Task<IResult> CreateRole(
+        HttpContext httpContext,
+        UserManager<ApplicationUser> userManager,
+        RoleManager<IdentityRole> roleManager)
+    {
+        var result = await roleManager.CreateAsync(new IdentityRole("admin"));
+
+        if (!result.Succeeded)
+        {
+        }
+
+        var user = await userManager.FindByEmailAsync("f-cakiroglu@outlook.com");
+        var result2 = await userManager.AddToRoleAsync(user, "admin");
+
+        return Results.Ok();
     }
 }
