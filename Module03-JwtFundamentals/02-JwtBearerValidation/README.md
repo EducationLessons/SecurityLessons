@@ -1,5 +1,7 @@
 # 3.2 JwtBearer setup and TokenValidationParameters
 
+![cover](cover.jpg)
+
 An API that accepts one good token and refuses four bad ones, each for a different reason.
 
 **Module 3: JWT Fundamentals, lesson 2**

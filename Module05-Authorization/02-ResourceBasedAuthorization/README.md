@@ -1,5 +1,7 @@
 # 5.2 Requirements, handlers and resource-based authorization
 
+![cover](cover.jpg)
+
 Write your own rule, then a rule that depends on the document: only the owner or an editor may change it.
 
 **Module 5: Authorization, lesson 2**

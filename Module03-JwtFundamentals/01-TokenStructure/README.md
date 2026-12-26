@@ -1,5 +1,7 @@
 # 3.1 JWT structure and claims
 
+![cover](cover.jpg)
+
 Create a token, read it without a key, change it, and see that the signature notices.
 
 **Module 3: JWT Fundamentals, lesson 1**

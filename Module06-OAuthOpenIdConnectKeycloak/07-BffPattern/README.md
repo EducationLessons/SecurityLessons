@@ -1,5 +1,7 @@
 # 6.7 BFF pattern for single-page apps
 
+![cover](cover.jpg)
+
 A JavaScript page that shows private data without ever having a token. A small backend keeps the tokens and forwards the calls.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 7**

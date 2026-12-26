@@ -1,5 +1,7 @@
 # 5.5 Testing authorization with WebApplicationFactory
 
+![cover](cover.jpg)
+
 Seven fast tests that call the real API with different users and fail when somebody opens an endpoint by mistake.
 
 **Module 5: Authorization, lesson 5**

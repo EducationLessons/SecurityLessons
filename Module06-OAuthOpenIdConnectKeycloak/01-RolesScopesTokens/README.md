@@ -1,5 +1,7 @@
 # 6.1 OAuth roles, scopes, ID token vs access token
 
+![cover](cover.jpg)
+
 Log in at Keycloak and see both tokens side by side. Then send the wrong one to the API.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 1**

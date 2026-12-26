@@ -1,5 +1,7 @@
 # 9.4 CORS configuration
 
+![cover](cover.jpg)
+
 A page on one port calls an API on another one. You see what the browser blocks, what it allows and what CORS does not do.
 
 **Module 9: Web Vulnerabilities & Hardening, lesson 4**

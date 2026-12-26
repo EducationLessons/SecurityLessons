@@ -1,5 +1,7 @@
 # 8.1 Rate limiting middleware: four algorithms, 429 and Retry-After
 
+![cover](cover.jpg)
+
 Four endpoints with four limiters, and a client that shows how each one behaves over time.
 
 **Module 8: Rate Limiting & Throttling, lesson 1**

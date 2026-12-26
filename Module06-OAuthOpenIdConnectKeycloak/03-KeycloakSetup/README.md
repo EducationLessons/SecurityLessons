@@ -1,5 +1,7 @@
 # 6.3 Keycloak setup: realms, clients, users, roles, client scopes and mappers
 
+![cover](cover.jpg)
+
 Start with an empty Keycloak and build a realm step by step from C#. Then look into a token to see what each step did.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 3**

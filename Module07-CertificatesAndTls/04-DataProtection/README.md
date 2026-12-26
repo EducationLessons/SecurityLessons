@@ -1,5 +1,7 @@
 # 7.4 Data Protection API: purposes and a shared key ring
 
+![cover](cover.jpg)
+
 Three servers with the same app. Two share their keys and understand each other, the third one does not.
 
 **Module 7: Certificates & TLS, lesson 4**

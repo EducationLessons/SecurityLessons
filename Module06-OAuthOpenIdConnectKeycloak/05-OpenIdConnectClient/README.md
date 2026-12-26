@@ -1,5 +1,7 @@
 # 6.5 ASP.NET Core as OIDC client: login, logout, token refresh
 
+![cover](cover.jpg)
+
 A web app that logs in at Keycloak, calls an API, renews its tokens in the background and logs out completely.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 5**

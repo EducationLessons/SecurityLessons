@@ -1,5 +1,7 @@
 # 2.4 Passkeys (WebAuthn) with ASP.NET Core Identity
 
+![cover](cover.jpg)
+
 Create an account and log in with a fingerprint, a face or a PIN. There is no password at all.
 
 **Module 2: Authentication Basics & API Key Auth, lesson 4**

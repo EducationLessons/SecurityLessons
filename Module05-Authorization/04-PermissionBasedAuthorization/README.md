@@ -1,5 +1,7 @@
 # 5.4 Permission-based authorization
 
+![cover](cover.jpg)
+
 Endpoints ask for a permission, roles collect permissions, and an admin can change them while the app is running.
 
 **Module 5: Authorization, lesson 4**

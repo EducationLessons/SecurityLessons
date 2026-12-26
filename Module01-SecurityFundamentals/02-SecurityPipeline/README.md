@@ -1,5 +1,7 @@
 # 1.2 Security pipeline: middleware order, ClaimsPrincipal, HttpContext.User
 
+![cover](cover.jpg)
+
 One API with the same login check in a wrong and in a right place of the middleware pipeline.
 
 **Module 1: Security Fundamentals, lesson 2**

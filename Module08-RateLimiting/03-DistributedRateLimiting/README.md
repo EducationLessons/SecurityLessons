@@ -1,5 +1,7 @@
 # 8.3 Rate limits for several instances: Redis and gateway
 
+![cover](cover.jpg)
+
 Two instances of one API. The limit in memory is doubled, the limit in Redis is exact.
 
 **Module 8: Rate Limiting & Throttling, lesson 3**

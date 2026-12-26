@@ -1,5 +1,7 @@
 # 8.2 Partitioning rate limits by IP address, user and API key
 
+![cover](cover.jpg)
+
 Partners, logged-in users and strangers get their own counters and their own limits.
 
 **Module 8: Rate Limiting & Throttling, lesson 2**

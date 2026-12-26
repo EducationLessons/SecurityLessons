@@ -1,5 +1,7 @@
 # 5.1 Role-, claims- and policy-based authorization
 
+![cover](cover.jpg)
+
 Four users and four endpoints that show when a role is enough, when you need a claim, and when you need a policy.
 
 **Module 5: Authorization, lesson 1**

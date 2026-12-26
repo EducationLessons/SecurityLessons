@@ -1,5 +1,7 @@
 # 2.2 Cookie authentication: HttpOnly, SameSite, 401/403 for API endpoints
 
+![cover](cover.jpg)
+
 A small web app with a login page, a protected page and a protected API endpoint. All three share one well-protected cookie.
 
 **Module 2: Authentication Basics & API Key Auth, lesson 2**

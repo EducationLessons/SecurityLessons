@@ -1,5 +1,7 @@
 # 5.3 Endpoint-level policies and secure by default
 
+![cover](cover.jpg)
+
 Rules for one endpoint, for a group, and a fallback policy that protects the endpoint somebody forgot.
 
 **Module 5: Authorization, lesson 3**

@@ -1,5 +1,7 @@
 # 3.3 Access tokens, refresh tokens and revocation
 
+![cover](cover.jpg)
+
 A short access token, a refresh token that works only once, theft detection and logout.
 
 **Module 3: JWT Fundamentals, lesson 3**

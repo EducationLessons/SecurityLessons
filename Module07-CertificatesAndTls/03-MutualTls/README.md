@@ -1,5 +1,7 @@
 # 7.3 Mutual TLS and client-certificate authentication
 
+![cover](cover.jpg)
+
 The API checks the certificate of the caller. A known partner gets in, a stranger and a caller without a certificate do not.
 
 **Module 7: Certificates & TLS, lesson 3**

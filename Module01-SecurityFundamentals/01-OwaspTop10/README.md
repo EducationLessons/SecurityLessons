@@ -1,5 +1,7 @@
 # 1.1 OWASP Top 10 & OWASP API Security Top 10
 
+![cover](cover.jpg)
+
 One API with four security bugs (`/vulnerable`) and the fixed version of each (`/secure`).
 
 **Module 1: Security Fundamentals, lesson 1**

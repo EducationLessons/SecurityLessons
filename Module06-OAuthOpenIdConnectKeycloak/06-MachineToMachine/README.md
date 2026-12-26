@@ -1,5 +1,7 @@
 # 6.6 Machine-to-machine with Client Credentials
 
+![cover](cover.jpg)
+
 A background job without a user gets its own token from Keycloak, keeps it, and calls a protected API.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 6**

@@ -1,5 +1,7 @@
 # 4.3 Hands-on: issue, validate and break tokens
 
+![cover](cover.jpg)
+
 Create test tokens with `dotnet user-jwts`, then break signed tokens in six ways, once with a secret and once with a key pair.
 
 **Module 4: JWT Signing: Symmetric vs Asymmetric, lesson 3**

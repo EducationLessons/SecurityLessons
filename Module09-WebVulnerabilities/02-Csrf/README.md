@@ -1,5 +1,7 @@
 # 9.2 CSRF: automatic protection in .NET 11 and antiforgery tokens
 
+![cover](cover.jpg)
+
 An evil website tries to send money from your account. .NET 11 stops it, except in two cases that you should know.
 
 **Module 9: Web Vulnerabilities & Hardening, lesson 2**

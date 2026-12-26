@@ -1,5 +1,7 @@
 # 4.1 HS256 vs RS256 / ES256, key generation and storage
 
+![cover](cover.jpg)
+
 A login server signs with three algorithms. Then you look at what a hacked API could do with the key it has.
 
 **Module 4: JWT Signing: Symmetric vs Asymmetric, lesson 1**

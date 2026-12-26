@@ -1,5 +1,7 @@
 # 7.2 Kestrel HTTPS configuration, certificate storage and rotation
 
+![cover](cover.jpg)
+
 Kestrel reads its certificate from a PFX file and takes a new one without a restart.
 
 **Module 7: Certificates & TLS, lesson 2**

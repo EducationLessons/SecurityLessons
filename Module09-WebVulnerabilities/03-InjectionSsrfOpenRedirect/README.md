@@ -1,5 +1,7 @@
 # 9.3 SQL injection, SSRF and open redirect
 
+![cover](cover.jpg)
+
 Three bugs with the same reason: the app trusts a text from the user. Each one is attacked and then fixed.
 
 **Module 9: Web Vulnerabilities & Hardening, lesson 3**

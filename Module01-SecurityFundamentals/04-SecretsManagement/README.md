@@ -1,5 +1,7 @@
 # 1.4 Secrets management & vulnerable NuGet package scanning
 
+![cover](cover.jpg)
+
 One API with two secrets. One comes from user secrets, one from an Aspire parameter, and none from the repository.
 
 **Module 1: Security Fundamentals, lesson 4**

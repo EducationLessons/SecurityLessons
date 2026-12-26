@@ -1,5 +1,7 @@
 # 9.1 XSS, Content Security Policy and security headers
 
+![cover](cover.jpg)
+
 One malicious comment on three pages: it runs, it is shown as text, and it is stopped by the browser.
 
 **Module 9: Web Vulnerabilities & Hardening, lesson 1**

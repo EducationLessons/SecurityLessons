@@ -1,5 +1,7 @@
 # 7.1 X.509 certificates, the chain of trust and development certificates
 
+![cover](cover.jpg)
+
 Create a small certificate authority in C#, sign four certificates and see which of them a browser would accept.
 
 **Module 7: Certificates & TLS, lesson 1**

@@ -1,5 +1,7 @@
 # 2.1 Authentication schemes & handlers, multiple schemes
 
+![cover](cover.jpg)
+
 One API that accepts a login cookie from people and Basic authentication from a partner system.
 
 **Module 2: Authentication Basics & API Key Auth, lesson 1**

@@ -1,5 +1,7 @@
 # 2.3 ASP.NET Core Identity: password hashing, lockout, 2FA
 
+![cover](cover.jpg)
+
 Register, log in, lock an account after wrong passwords, and add a second step with an authenticator app.
 
 **Module 2: Authentication Basics & API Key Auth, lesson 3**

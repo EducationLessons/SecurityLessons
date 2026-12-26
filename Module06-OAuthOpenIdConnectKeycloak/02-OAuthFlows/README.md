@@ -1,5 +1,7 @@
 # 6.2 OAuth flows: Authorization Code + PKCE, Client Credentials, Device Code
 
+![cover](cover.jpg)
+
 Three ways to get a token, written with plain HTTP calls so that you see every step.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 2**

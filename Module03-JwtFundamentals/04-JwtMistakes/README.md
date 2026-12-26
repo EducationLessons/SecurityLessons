@@ -1,5 +1,7 @@
 # 3.4 Common JWT mistakes
 
+![cover](cover.jpg)
+
 Four typical mistakes: no signature check, localStorage, a token for a year, and your own login server. Three of them you attack yourself.
 
 **Module 3: JWT Fundamentals, lesson 4**

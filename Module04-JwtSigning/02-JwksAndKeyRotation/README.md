@@ -1,5 +1,7 @@
 # 4.2 JWKS endpoint and kid-based key rotation
 
+![cover](cover.jpg)
+
 A login server that publishes its public keys, and an API that finds the right key by itself, also after a change.
 
 **Module 4: JWT Signing: Symmetric vs Asymmetric, lesson 2**

@@ -1,5 +1,7 @@
 # 9.5 Input validation with AddValidation, model binding pitfalls and over-posting
 
+![cover](cover.jpg)
+
 Validation rules on a request type, an own rule that asks the data store, and an attacker who becomes an admin with one extra property.
 
 **Module 9: Web Vulnerabilities & Hardening, lesson 5**

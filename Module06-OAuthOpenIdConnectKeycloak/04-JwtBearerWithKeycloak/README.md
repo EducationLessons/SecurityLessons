@@ -1,5 +1,7 @@
 # 6.4 JwtBearer against Keycloak, role mapping with IClaimsTransformation
 
+![cover](cover.jpg)
+
 An API that trusts Keycloak with three lines, and a small class that makes Keycloak roles work with `RequireRole`.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 4**
