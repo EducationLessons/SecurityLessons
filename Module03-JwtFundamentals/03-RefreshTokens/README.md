@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/access-tokens-refresh-tokens-and-revocation-in-aspnet-core/564
+
 A short access token, a refresh token that works only once, theft detection and logout.
 
 **Module 3: JWT Fundamentals, lesson 3**

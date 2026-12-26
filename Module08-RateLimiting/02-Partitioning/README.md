@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/partitioned-rate-limiting-by-ip-address-user-and-api-key/586
+
 Partners, logged-in users and strangers get their own counters and their own limits.
 
 **Module 8: Rate Limiting & Throttling, lesson 2**

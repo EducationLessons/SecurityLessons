@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/jwtbearer-with-keycloak-map-realm-roles-with-iclaimstransformation/577
+
 An API that trusts Keycloak with three lines, and a small class that makes Keycloak roles work with `RequireRole`.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 4**

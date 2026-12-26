@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/jwks-endpoint-and-jwt-key-rotation-with-kid/567
+
 A login server that publishes its public keys, and an API that finds the right key by itself, also after a change.
 
 **Module 4: JWT Signing: Symmetric vs Asymmetric, lesson 2**

@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/input-validation-in-minimal-apis-addvalidation-and-over-posting/592
+
 Validation rules on a request type, an own rule that asks the data store, and an attacker who becomes an admin with one extra property.
 
 **Module 9: Web Vulnerabilities & Hardening, lesson 5**

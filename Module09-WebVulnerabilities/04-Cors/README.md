@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/cors-in-aspnet-core-what-it-allows-and-what-it-does-not-protect/591
+
 A page on one port calls an API on another one. You see what the browser blocks, what it allows and what CORS does not do.
 
 **Module 9: Web Vulnerabilities & Hardening, lesson 4**

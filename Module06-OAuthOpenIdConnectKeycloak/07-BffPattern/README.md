@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/the-bff-pattern-for-single-page-apps-with-aspnet-core-and-yarp/580
+
 A JavaScript page that shows private data without ever having a token. A small backend keeps the tokens and forwards the calls.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 7**

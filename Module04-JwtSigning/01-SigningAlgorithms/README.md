@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/hs256-vs-rs256-vs-es256-choosing-a-jwt-signing-algorithm-in-net/566
+
 A login server signs with three algorithms. Then you look at what a hacked API could do with the key it has.
 
 **Module 4: JWT Signing: Symmetric vs Asymmetric, lesson 1**

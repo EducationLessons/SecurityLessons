@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/common-jwt-mistakes-alg-none-localstorage-and-long-lifetimes/565
+
 Four typical mistakes: no signature check, localStorage, a token for a year, and your own login server. Three of them you attack yourself.
 
 **Module 3: JWT Fundamentals, lesson 4**

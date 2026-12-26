@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/resource-based-authorization-requirements-and-handlers-in-aspnet-core/570
+
 Write your own rule, then a rule that depends on the document: only the owner or an editor may change it.
 
 **Module 5: Authorization, lesson 2**

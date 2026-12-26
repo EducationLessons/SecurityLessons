@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/secrets-management-and-vulnerable-nuget-package-scanning-in-net/556
+
 One API with two secrets. One comes from user secrets, one from an Aspire parameter, and none from the repository.
 
 **Module 1: Security Fundamentals, lesson 4**

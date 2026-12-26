@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/aspnet-core-security-pipeline-middleware-order-and-claimsprincipal/554
+
 One API with the same login check in a wrong and in a right place of the middleware pipeline.
 
 **Module 1: Security Fundamentals, lesson 2**

@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/openid-connect-login-logout-and-token-refresh-in-aspnet-core/578
+
 A web app that logs in at Keycloak, calls an API, renews its tokens in the background and logs out completely.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 5**

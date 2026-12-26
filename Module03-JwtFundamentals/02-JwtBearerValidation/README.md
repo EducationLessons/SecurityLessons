@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/jwtbearer-setup-and-tokenvalidationparameters-in-aspnet-core/563
+
 An API that accepts one good token and refuses four bad ones, each for a different reason.
 
 **Module 3: JWT Fundamentals, lesson 2**

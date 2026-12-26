@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/sql-injection-ssrf-and-open-redirect-in-aspnet-core/590
+
 Three bugs with the same reason: the app trusts a text from the user. Each one is attacked and then fixed.
 
 **Module 9: Web Vulnerabilities & Hardening, lesson 3**

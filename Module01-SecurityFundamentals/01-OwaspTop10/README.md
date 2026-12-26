@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/owasp-top-10-and-api-security-top-10-in-aspnet-core/553
+
 One API with four security bugs (`/vulnerable`) and the fixed version of each (`/secure`).
 
 **Module 1: Security Fundamentals, lesson 1**

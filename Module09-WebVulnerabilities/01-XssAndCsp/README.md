@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/xss-and-content-security-policy-in-aspnet-core/588
+
 One malicious comment on three pages: it runs, it is shown as text, and it is stopped by the browser.
 
 **Module 9: Web Vulnerabilities & Hardening, lesson 1**

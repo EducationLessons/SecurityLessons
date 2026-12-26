@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/kestrel-https-pfx-files-and-certificate-rotation-without-a-restart/582
+
 Kestrel reads its certificate from a PFX file and takes a new one without a restart.
 
 **Module 7: Certificates & TLS, lesson 2**

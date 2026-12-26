@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/mutual-tls-and-client-certificate-authentication-in-aspnet-core/583
+
 The API checks the certificate of the caller. A known partner gets in, a stranger and a caller without a certificate do not.
 
 **Module 7: Certificates & TLS, lesson 3**

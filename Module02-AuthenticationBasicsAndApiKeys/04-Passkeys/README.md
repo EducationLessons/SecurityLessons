@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/passkeys-webauthn-with-aspnet-core-identity/560
+
 Create an account and log in with a fingerprint, a face or a PIN. There is no password at all.
 
 **Module 2: Authentication Basics & API Key Auth, lesson 4**

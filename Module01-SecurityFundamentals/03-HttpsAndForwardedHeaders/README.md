@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/https-hsts-and-forwarded-headers-behind-a-reverse-proxy/555
+
 An API behind a small YARP proxy. The proxy ends TLS, and the API still knows that the client used HTTPS.
 
 **Module 1: Security Fundamentals, lesson 3**

@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/data-protection-in-aspnet-core-purposes-and-a-shared-key-ring/584
+
 Three servers with the same app. Two share their keys and understand each other, the third one does not.
 
 **Module 7: Certificates & TLS, lesson 4**

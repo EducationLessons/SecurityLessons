@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/permission-based-authorization-in-aspnet-core/572
+
 Endpoints ask for a permission, roles collect permissions, and an admin can change them while the app is running.
 
 **Module 5: Authorization, lesson 4**

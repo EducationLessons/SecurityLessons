@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/distributed-rate-limiting-with-redis-in-aspnet-core/587
+
 Two instances of one API. The limit in memory is doubled, the limit in Redis is exact.
 
 **Module 8: Rate Limiting & Throttling, lesson 3**

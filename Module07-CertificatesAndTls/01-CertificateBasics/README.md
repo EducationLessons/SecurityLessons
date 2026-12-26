@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/x509-certificates-and-the-chain-of-trust-in-net/581
+
 Create a small certificate authority in C#, sign four certificates and see which of them a browser would accept.
 
 **Module 7: Certificates & TLS, lesson 1**

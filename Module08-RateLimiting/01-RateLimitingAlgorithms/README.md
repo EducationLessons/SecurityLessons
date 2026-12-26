@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/rate-limiting-algorithms-in-aspnet-core-measured/585
+
 Four endpoints with four limiters, and a client that shows how each one behaves over time.
 
 **Module 8: Rate Limiting & Throttling, lesson 1**

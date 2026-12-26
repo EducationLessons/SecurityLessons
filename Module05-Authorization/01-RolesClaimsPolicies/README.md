@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/role-claims-and-policy-based-authorization-in-aspnet-core/569
+
 Four users and four endpoints that show when a role is enough, when you need a claim, and when you need a policy.
 
 **Module 5: Authorization, lesson 1**

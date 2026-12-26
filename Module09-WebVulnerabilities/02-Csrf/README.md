@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/csrf-in-net-11-automatic-protection-and-its-gaps/589
+
 An evil website tries to send money from your account. .NET 11 stops it, except in two cases that you should know.
 
 **Module 9: Web Vulnerabilities & Hardening, lesson 2**

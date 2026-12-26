@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/authentication-schemes-and-handlers-several-logins-in-one-api/557
+
 One API that accepts a login cookie from people and Basic authentication from a partner system.
 
 **Module 2: Authentication Basics & API Key Auth, lesson 1**

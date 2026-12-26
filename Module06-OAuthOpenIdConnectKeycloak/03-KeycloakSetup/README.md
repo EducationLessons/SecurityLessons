@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/keycloak-setup-with-c-realms-clients-roles-client-scopes-and-mappers/576
+
 Start with an empty Keycloak and build a realm step by step from C#. Then look into a token to see what each step did.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 3**

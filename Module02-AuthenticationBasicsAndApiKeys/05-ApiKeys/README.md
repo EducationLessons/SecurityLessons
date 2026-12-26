@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/api-keys-in-aspnet-core-hashing-rotation-and-revocation/561
+
 Create an API key, use it, replace it without downtime and switch it off. The server stores only a hash.
 
 **Module 2: Authentication Basics & API Key Auth, lesson 5**

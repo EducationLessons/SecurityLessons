@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/endpoint-policies-and-setfallbackpolicy-secure-by-default/571
+
 Rules for one endpoint, for a group, and a fallback policy that protects the endpoint somebody forgot.
 
 **Module 5: Authorization, lesson 3**

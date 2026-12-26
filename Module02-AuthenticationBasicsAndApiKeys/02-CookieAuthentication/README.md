@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/cookie-authentication-in-aspnet-core-httponly-samesite-and-401-for-apis/558
+
 A small web app with a login page, a protected page and a protected API endpoint. All three share one well-protected cookie.
 
 **Module 2: Authentication Basics & API Key Auth, lesson 2**

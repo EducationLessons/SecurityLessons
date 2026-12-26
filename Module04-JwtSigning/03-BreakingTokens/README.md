@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/break-jwt-tokens-on-purpose-dotnet-user-jwts-and-a-token-lab/568
+
 Create test tokens with `dotnet user-jwts`, then break signed tokens in six ways, once with a secret and once with a key pair.
 
 **Module 4: JWT Signing: Symmetric vs Asymmetric, lesson 3**

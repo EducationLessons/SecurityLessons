@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/aspnet-core-identity-password-hashing-lockout-and-2fa/559
+
 Register, log in, lock an account after wrong passwords, and add a second step with an authenticator app.
 
 **Module 2: Authentication Basics & API Key Auth, lesson 3**

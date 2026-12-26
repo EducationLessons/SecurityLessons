@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/oauth-flows-by-hand-authorization-code-with-pkce-client-credentials-device-code/575
+
 Three ways to get a token, written with plain HTTP calls so that you see every step.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 2**

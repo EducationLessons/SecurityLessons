@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/jwt-structure-and-claims-what-is-inside-a-token/562
+
 Create a token, read it without a key, change it, and see that the signature notices.
 
 **Module 3: JWT Fundamentals, lesson 1**

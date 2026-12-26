@@ -2,6 +2,8 @@
 
 ![cover](cover.jpg)
 
+Article: https://dotnetacademy.dev/lesson/oauth-roles-scopes-id-token-vs-access-token/574
+
 Log in at Keycloak and see both tokens side by side. Then send the wrong one to the API.
 
 **Module 6: OAuth 2.0 & OpenID Connect with Keycloak, lesson 1**
