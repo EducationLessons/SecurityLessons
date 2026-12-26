@@ -1,0 +1,18 @@
+@web = https://localhost:7304
+
+# Paste the answer of request 2 or 4.
+@token = paste-the-token
+
+### 2- the attacker writes a token without a signature
+GET {{web}}/attack/token
+
+### 1- the vulnerable endpoint believes it
+GET {{web}}/vulnerable/me
+Authorization: Bearer {{token}}
+
+### 3- the secure endpoint does not: 401
+GET {{web}}/secure/me
+Authorization: Bearer {{token}}
+
+### 4- a token for one year
+POST {{web}}/vulnerable/login

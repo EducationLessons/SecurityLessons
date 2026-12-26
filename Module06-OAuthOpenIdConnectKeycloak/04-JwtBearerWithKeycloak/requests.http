@@ -1,0 +1,25 @@
+@keycloak = http://localhost:8604/realms/shop/protocol/openid-connect
+@api = http://localhost:5604
+
+# Paste access_token from one of the first two requests.
+@token = paste-the-access-token
+
+### a token for ali, a customer
+POST {{keycloak}}/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=test-client&username=ali&password=demo-password
+
+### a token for ayse, an admin
+POST {{keycloak}}/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id=test-client&username=ayse&password=demo-password
+
+### 6- the original claim and the new roles
+GET {{api}}/me
+Authorization: Bearer {{token}}
+
+### 6- ali: 403, ayse: 200
+GET {{api}}/admin
+Authorization: Bearer {{token}}

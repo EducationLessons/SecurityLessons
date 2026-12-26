@@ -1,0 +1,25 @@
+@api = http://localhost:5102
+
+### 5- without a login: an anonymous user, not null
+GET {{api}}/whoami
+
+### 7- without a login: 401
+GET {{api}}/admin
+
+### 4- log in as a customer (the cookie is kept for the next requests)
+POST {{api}}/login?name=ali&role=customer
+
+### 5- now HttpContext.User has a name and claims
+GET {{api}}/whoami
+
+### 6- the check runs before UseAuthentication: 401, although ali is logged in
+GET {{api}}/too-early
+
+### 6- the check runs after UseAuthentication: 200
+GET {{api}}/in-time
+
+### 7- ali is known, but he is not an admin: 403
+GET {{api}}/admin
+
+### 4- log in as an admin, then call /admin again
+POST {{api}}/login?name=ayse&role=admin

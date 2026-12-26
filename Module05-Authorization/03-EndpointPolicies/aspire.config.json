@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "EndpointPolicies.AppHost/EndpointPolicies.AppHost.csproj"
+  }
+}

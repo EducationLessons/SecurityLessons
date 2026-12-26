@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "KestrelHttps.AppHost/KestrelHttps.AppHost.csproj"
+  }
+}

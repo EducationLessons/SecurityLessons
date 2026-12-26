@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="../MachineToMachine.ServiceDefaults/MachineToMachine.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,30 @@
+@api = http://localhost:5303
+
+# Paste the values from the last login or refresh.
+@access = paste-the-access-token
+@refresh = paste-the-refresh-token
+
+### 4- log in
+POST {{api}}/login
+Content-Type: application/json
+
+{ "userName": "ali", "password": "demo-password" }
+
+### 1- call the API; after 20 seconds the answer is 401
+GET {{api}}/me
+Authorization: Bearer {{access}}
+
+### 5- get a new pair
+POST {{api}}/refresh
+Content-Type: application/json
+
+{ "refreshToken": "{{refresh}}" }
+
+### 3- send the same refresh token again: 401, and the whole login is over
+
+### 6- log out
+POST {{api}}/logout
+Authorization: Bearer {{access}}
+Content-Type: application/json
+
+{ "refreshToken": "{{refresh}}" }

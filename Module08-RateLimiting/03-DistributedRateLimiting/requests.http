@@ -1,0 +1,9 @@
+@api = http://localhost:5803
+
+### 2- send this 12 times: each instance counts for itself
+GET {{api}}/memory
+Connection: close
+
+### 5- send this 12 times: exactly 5 pass
+GET {{api}}/redis
+Connection: close

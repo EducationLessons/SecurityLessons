@@ -1,0 +1,16 @@
+@api = http://localhost:5501
+
+### 1- log in; change the name to ayse, veli or zeynep and send the requests again
+POST {{api}}/login?name=ali
+
+### 3- role: manager or admin
+GET {{api}}/reports
+
+### 4- claim: department finance
+GET {{api}}/budget
+
+### 5- policy: manager AND finance
+POST {{api}}/invoices/approve
+
+### 5- policy: admin OR hr
+GET {{api}}/salaries

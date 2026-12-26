@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "RefreshTokens.AppHost/RefreshTokens.AppHost.csproj"
+  }
+}

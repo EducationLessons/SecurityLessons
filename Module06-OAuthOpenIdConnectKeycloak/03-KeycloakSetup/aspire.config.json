@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "KeycloakSetup.AppHost/KeycloakSetup.AppHost.csproj"
+  }
+}

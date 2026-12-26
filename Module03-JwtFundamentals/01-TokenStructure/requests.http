@@ -1,0 +1,25 @@
+@api = http://localhost:5301
+
+# Paste the answer of request 2.
+@token = paste-the-token
+
+### 2- create a token
+POST {{api}}/token?name=Ali
+
+### 3- read it without a key
+POST {{api}}/read
+Content-Type: application/json
+
+{ "token": "{{token}}" }
+
+### 4- check the signature: valid
+POST {{api}}/check
+Content-Type: application/json
+
+{ "token": "{{token}}" }
+
+### 5- change customer to admin, then send the new token to /read and /check
+POST {{api}}/tamper
+Content-Type: application/json
+
+{ "token": "{{token}}" }

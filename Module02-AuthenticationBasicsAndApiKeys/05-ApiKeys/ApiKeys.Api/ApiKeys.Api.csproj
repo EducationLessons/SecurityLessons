@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="../ApiKeys.ServiceDefaults/ApiKeys.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "InputValidation.AppHost/InputValidation.AppHost.csproj"
+  }
+}

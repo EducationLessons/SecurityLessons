@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Passkeys</title>
+</head>
+<body>
+    <h1>Passkeys</h1>
+    <input id="email" value="ali@example.com">
+    <button id="register">Create a passkey</button>
+    <button id="login">Log in with a passkey</button>
+    <button id="logout">Log out</button>
+    <pre id="result"></pre>
+    <script type="module">
+        import { register, login } from './passkeys.js';
+        const show = async action => {
+            try { result.textContent = await action(); } catch (error) { result.textContent = error.message; }
+        };
+        document.getElementById('register').onclick = () => show(() => register(email.value));
+        document.getElementById('login').onclick = () => show(login);
+        document.getElementById('logout').onclick = () => show(async () => {
+            await fetch('/logout', { method: 'POST' });
+            return `GET /me: ${(await fetch('/me')).status}`;
+        });
+    </script>
+</body>
+</html>

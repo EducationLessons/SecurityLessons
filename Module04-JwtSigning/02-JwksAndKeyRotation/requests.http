@@ -1,0 +1,28 @@
+@auth = http://localhost:5402
+@api = http://localhost:5422
+
+# Paste the token from request 6.
+@token = paste-the-token
+
+### 5- the public keys: one entry
+GET {{auth}}/.well-known/jwks.json
+
+### 6- create a token
+POST {{auth}}/token
+
+### 8- the API accepts it
+GET {{api}}/me
+Authorization: Bearer {{token}}
+
+### 7- phase 1: publish a new key; new tokens still use the old one
+POST {{auth}}/add-key
+
+### 7- phase 2: sign with the new key, then create a new token
+POST {{auth}}/use-new-key
+
+### 9- the first call with the new token can be 401 while the API downloads the keys; send it again
+GET {{api}}/me
+Authorization: Bearer {{token}}
+
+### 7- phase 3: remove the old key
+POST {{auth}}/remove-old-keys

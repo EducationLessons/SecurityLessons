@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="../OwaspTop10.ServiceDefaults/OwaspTop10.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+@page "/with-csp"
+@inject Guestbook Guestbook
+<h1>Same bug, but with a CSP</h1>
+<p>Status: <b id="status">fine</b></p>
+<p>Our own script: <b id="own">not started</b></p>
+@* 6- The bug is still here, but the browser refuses to run the attacker's code. *@
+@foreach (var comment in Guestbook.Comments)
+{
+    <p>@Html.Raw(comment)</p>
+}
+<script nonce="@HttpContext.Items["nonce"]">
+    document.getElementById('own').textContent = 'started';
+</script>

@@ -1,0 +1,25 @@
+@api = http://localhost:5201
+
+### 5- no cookie and no header: 401
+GET {{api}}/me
+
+### 5- a partner with Basic authentication
+GET {{api}}/me
+Authorization: Basic cGFydG5lcjpkZW1vLXBhc3N3b3Jk
+
+### 3- a wrong password: 401
+GET {{api}}/me
+Authorization: Basic cGFydG5lcjp3cm9uZw==
+
+### 6- the partner endpoint accepts Basic
+GET {{api}}/partner-report
+Authorization: Basic cGFydG5lcjpkZW1vLXBhc3N3b3Jk
+
+### 4- a person logs in and gets a cookie
+POST {{api}}/login?name=ali
+
+### 5- the same endpoint, now with the cookie
+GET {{api}}/me
+
+### 6- the partner endpoint does not accept the cookie: 401
+GET {{api}}/partner-report

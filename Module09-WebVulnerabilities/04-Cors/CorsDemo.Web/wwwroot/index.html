@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>CORS</title>
+</head>
+<body>
+    <h1>Our frontend on http://localhost:5924</h1>
+    <button id="closed">GET /closed</button>
+    <button id="prices">GET /prices</button>
+    <button id="profile">GET /profile</button>
+    <button id="save">PUT /profile</button>
+    <button id="remove">DELETE /profile</button>
+    <pre id="result"></pre>
+    <script>
+        // 5- The browser asks another origin. If the API does not allow it, fetch fails with a TypeError.
+        const call = async (path, options) => {
+            const result = document.getElementById('result');
+            try {
+                const response = await fetch('http://localhost:5904' + path, options);
+                result.textContent = `${response.status} ${await response.text()}`;
+            } catch (error) {
+                result.textContent = `Blocked by the browser: ${error.message}`;
+            }
+        };
+
+        document.getElementById('closed').onclick = () => call('/closed');
+        document.getElementById('prices').onclick = () => call('/prices');
+        document.getElementById('profile').onclick = () => call('/profile', { credentials: 'include' });
+
+        // 6- PUT with JSON and DELETE: the browser first asks for permission with an OPTIONS request (preflight).
+        document.getElementById('save').onclick = () => call('/profile', {
+            method: 'PUT', credentials: 'include',
+            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Ali' })
+        });
+        document.getElementById('remove').onclick = () => call('/profile', { method: 'DELETE', credentials: 'include' });
+    </script>
+</body>
+</html>

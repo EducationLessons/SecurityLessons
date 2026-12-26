@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "MachineToMachine.AppHost/MachineToMachine.AppHost.csproj"
+  }
+}

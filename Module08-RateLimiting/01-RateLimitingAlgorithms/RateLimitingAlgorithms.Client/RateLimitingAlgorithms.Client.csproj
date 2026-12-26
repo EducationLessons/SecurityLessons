@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="../RateLimitingAlgorithms.ServiceDefaults/RateLimitingAlgorithms.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>

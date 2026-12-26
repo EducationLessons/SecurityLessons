@@ -1,0 +1,9 @@
+@shop = http://localhost:5902
+
+# This lesson needs a browser: log in at {{shop}}, then open the evil site http://localhost:5922 and press the buttons.
+
+### 9- a form without the token: 400
+POST {{shop}}/token-form
+Content-Type: application/x-www-form-urlencoded
+
+Amount=10

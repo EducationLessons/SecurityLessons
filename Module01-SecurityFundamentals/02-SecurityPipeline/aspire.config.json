@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "SecurityPipeline.AppHost/SecurityPipeline.AppHost.csproj"
+  }
+}

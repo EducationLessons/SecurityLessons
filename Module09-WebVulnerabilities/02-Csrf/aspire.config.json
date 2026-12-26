@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "Csrf.AppHost/Csrf.AppHost.csproj"
+  }
+}

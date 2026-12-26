@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- AddDotnetProject is still marked experimental in Aspire 17. -->
+    <NoWarn>$(NoWarn);ASPIREDOTNETPROJECT001</NoWarn>
+  </PropertyGroup>
+</Project>

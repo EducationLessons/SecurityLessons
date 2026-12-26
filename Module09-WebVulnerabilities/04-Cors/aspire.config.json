@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "CorsDemo.AppHost/CorsDemo.AppHost.csproj"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "PermissionBasedAuthorization.AppHost/PermissionBasedAuthorization.AppHost.csproj"
+  }
+}

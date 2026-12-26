@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "Passkeys.AppHost/Passkeys.AppHost.csproj"
+  }
+}

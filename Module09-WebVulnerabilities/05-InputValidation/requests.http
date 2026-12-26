@@ -1,0 +1,34 @@
+@api = http://localhost:5905
+
+### 5- good input: 201
+POST {{api}}/users
+Content-Type: application/json
+
+{ "email": "ali@example.com", "name": "Ali", "age": 30, "acceptsTerms": true }
+
+### 3- many mistakes: 400 with all of them
+POST {{api}}/users
+Content-Type: application/json
+
+{ "email": "not-an-email", "name": "A", "age": 5 }
+
+### 4- the same email again: 400
+POST {{api}}/users
+Content-Type: application/json
+
+{ "email": "ALI@example.com", "name": "Another Ali", "age": 40, "acceptsTerms": true }
+
+### 2- an unknown property: 400
+POST {{api}}/users
+Content-Type: application/json
+
+{ "email": "mallory@example.com", "name": "Mallory", "age": 30, "acceptsTerms": true, "isAdmin": true }
+
+### 7- the same trick on the vulnerable endpoint: an admin
+POST {{api}}/vulnerable/users
+Content-Type: application/json
+
+{ "email": "mallory@example.com", "name": "Mallory", "age": -5, "isAdmin": true }
+
+### 6- a query value out of range: 400
+GET {{api}}/users?take=5000

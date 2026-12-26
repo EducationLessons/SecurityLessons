@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "SecretsManagement.AppHost/SecretsManagement.AppHost.csproj"
+  }
+}

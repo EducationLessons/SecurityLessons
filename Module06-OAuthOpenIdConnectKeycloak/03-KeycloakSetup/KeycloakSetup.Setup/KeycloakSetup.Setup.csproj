@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="../KeycloakSetup.ServiceDefaults/KeycloakSetup.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>

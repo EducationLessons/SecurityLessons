@@ -1,0 +1,40 @@
+@api = http://localhost:5203
+
+### 3- a weak password: the rules answer
+POST {{api}}/register
+Content-Type: application/json
+
+{ "email": "ali@example.com", "password": "short" }
+
+### 3- a good password: look at the hash
+POST {{api}}/register
+Content-Type: application/json
+
+{ "email": "ali@example.com", "password": "Correct-Horse-1" }
+
+### 4- log in with the password
+POST {{api}}/login
+Content-Type: application/json
+
+{ "email": "ali@example.com", "password": "Correct-Horse-1" }
+
+### 5- get the key and add it to an authenticator app
+POST {{api}}/2fa/setup
+
+### 6- turn 2FA on with the code from the app
+POST {{api}}/2fa/enable?code=123456
+
+### 4- log in again: the password is not enough now
+POST {{api}}/login
+Content-Type: application/json
+
+{ "email": "ali@example.com", "password": "Correct-Horse-1" }
+
+### 7- the second step
+POST {{api}}/login/2fa?code=123456
+
+### 2- send this three times: the account is locked
+POST {{api}}/login
+Content-Type: application/json
+
+{ "email": "ali@example.com", "password": "wrong" }

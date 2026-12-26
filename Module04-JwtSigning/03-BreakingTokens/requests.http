@@ -1,0 +1,19 @@
+@api = http://localhost:5403
+
+# In a terminal, in the folder BreakingTokens.Api: dotnet user-jwts create --name ali --claim role=customer
+# Paste the token here.
+@token = paste-the-token
+
+### 2- your own token
+GET {{api}}/me
+Authorization: Bearer {{token}}
+
+### 2- a customer is not an admin: 403
+GET {{api}}/admin
+Authorization: Bearer {{token}}
+
+### 3- break tokens signed with one secret
+GET {{api}}/lab/HS256
+
+### 3- break tokens signed with a key pair
+GET {{api}}/lab/RS256

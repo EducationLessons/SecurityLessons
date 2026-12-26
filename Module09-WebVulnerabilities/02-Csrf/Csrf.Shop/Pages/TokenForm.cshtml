@@ -1,0 +1,9 @@
+@page "/token-form"
+@model Csrf.Shop.Pages.TokenFormModel
+<h1>Form with an antiforgery token</h1>
+@* 8- Razor adds a hidden field with a secret token to every form with method="post". *@
+<form method="post">
+    <input asp-for="Amount">
+    <button id="send">Send</button>
+</form>
+<p id="message">@Model.Message</p>

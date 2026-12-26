@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="../TestingAuthorization.ServiceDefaults/TestingAuthorization.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>

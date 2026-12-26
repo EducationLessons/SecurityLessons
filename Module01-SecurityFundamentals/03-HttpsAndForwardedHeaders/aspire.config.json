@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "HttpsAndForwardedHeaders.AppHost/HttpsAndForwardedHeaders.AppHost.csproj"
+  }
+}

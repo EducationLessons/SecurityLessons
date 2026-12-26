@@ -1,0 +1,22 @@
+@api = http://localhost:5502
+
+### log in as a 16-year-old customer
+POST {{api}}/login?name=ali&role=customer&birthDate=2010-05-01
+
+### 6- too young: 403
+GET {{api}}/wine
+
+### 7- ali edits his own document: 200
+PUT {{api}}/documents/1
+Content-Type: application/json
+
+{ "title": "Summer plan" }
+
+### 7- ali edits a document of ayse: 403
+PUT {{api}}/documents/2
+Content-Type: application/json
+
+{ "title": "Hacked" }
+
+### log in as an editor, then send the requests again
+POST {{api}}/login?name=zeynep&role=editor&birthDate=1990-01-01

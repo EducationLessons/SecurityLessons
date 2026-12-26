@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "TokenStructure.AppHost/TokenStructure.AppHost.csproj"
+  }
+}

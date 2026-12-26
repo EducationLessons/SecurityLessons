@@ -1,0 +1,24 @@
+@server1 = http://localhost:5704
+@server2 = http://localhost:5714
+@server3 = http://localhost:5724
+
+# Paste the answer of the first request.
+@value = paste-the-value
+
+### 3- server 1 protects a text
+GET {{server1}}/protect?purpose=cart&text=3 books
+
+### 3- server 1 reads it
+GET {{server1}}/unprotect?purpose=cart&value={{value}}
+
+### 1- server 2 has the same key ring: it can read it
+GET {{server2}}/unprotect?purpose=cart&value={{value}}
+
+### 1- server 3 has other keys: it cannot
+GET {{server3}}/unprotect?purpose=cart&value={{value}}
+
+### 3- another purpose: it cannot be read either
+GET {{server1}}/unprotect?purpose=login&value={{value}}
+
+### 4- a link that works for 10 seconds
+GET {{server1}}/reset-link?user=ali

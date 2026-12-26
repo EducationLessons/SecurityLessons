@@ -1,0 +1,9 @@
+@page "/"
+@inject Bank Bank
+<h1>Shop bank</h1>
+<p>User: <b>@(User.Identity?.Name ?? "nobody")</b>, balance: <b id="balance">@Bank.Balance</b>, account: <b id="open">@(Bank.IsOpen ? "open" : "closed")</b></p>
+<a href="/login">Log in</a> <a href="/token-form">Form with a token</a>
+<form method="post" action="/transfer">
+    <input name="to" value="ayse"> <input name="amount" value="10">
+    <button id="send">Send money</button>
+</form>

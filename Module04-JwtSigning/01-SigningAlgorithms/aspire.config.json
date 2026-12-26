@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "SigningAlgorithms.AppHost/SigningAlgorithms.AppHost.csproj"
+  }
+}

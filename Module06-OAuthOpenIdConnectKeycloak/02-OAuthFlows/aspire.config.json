@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "OAuthFlows.AppHost/OAuthFlows.AppHost.csproj"
+  }
+}

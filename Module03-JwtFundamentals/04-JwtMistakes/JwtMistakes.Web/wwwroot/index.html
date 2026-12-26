@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>JWT mistakes</title>
+</head>
+<body>
+    <h1>Where do you keep the token?</h1>
+    <button id="vulnerable">Vulnerable login (localStorage)</button>
+    <button id="secure">Secure login (HttpOnly cookie)</button>
+    <button id="attack">Run the attacker's script</button>
+    <pre id="result"></pre>
+    <script>
+        const show = text => document.getElementById('result').textContent = text;
+
+        document.getElementById('vulnerable').onclick = async () => {
+            const response = await fetch('/vulnerable/login', { method: 'POST' });
+            localStorage.setItem('token', await response.text());
+            show('The token is in localStorage.');
+        };
+
+        document.getElementById('secure').onclick = async () => {
+            localStorage.clear();
+            await fetch('/secure/login', { method: 'POST' });
+            show('GET /secure/me: ' + await (await fetch('/secure/me')).text());
+        };
+
+        // 7- A script from a bad package or an XSS bug runs with the same rights as your own code.
+        document.getElementById('attack').onclick = () => show(
+            `localStorage: ${localStorage.getItem('token') ?? '(empty)'}\n` +
+            `document.cookie: ${document.cookie || '(empty)'}`);
+    </script>
+</body>
+</html>

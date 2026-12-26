@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "CookieAuthentication.AppHost/CookieAuthentication.AppHost.csproj"
+  }
+}

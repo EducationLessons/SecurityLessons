@@ -1,1 +1,291 @@
-<Solution />
+<Solution>
+  <Folder Name="/Module01-SecurityFundamentals/01-OwaspTop10/">
+    <File Path="Module01-SecurityFundamentals/01-OwaspTop10/README.md" />
+    <File Path="Module01-SecurityFundamentals/01-OwaspTop10/requests.http" />
+    <Project Path="Module01-SecurityFundamentals/01-OwaspTop10/OwaspTop10.Api/OwaspTop10.Api.csproj" />
+    <Project Path="Module01-SecurityFundamentals/01-OwaspTop10/OwaspTop10.AppHost/OwaspTop10.AppHost.csproj" />
+    <Project Path="Module01-SecurityFundamentals/01-OwaspTop10/OwaspTop10.ServiceDefaults/OwaspTop10.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module01-SecurityFundamentals/02-SecurityPipeline/">
+    <File Path="Module01-SecurityFundamentals/02-SecurityPipeline/README.md" />
+    <File Path="Module01-SecurityFundamentals/02-SecurityPipeline/requests.http" />
+    <Project Path="Module01-SecurityFundamentals/02-SecurityPipeline/SecurityPipeline.Api/SecurityPipeline.Api.csproj" />
+    <Project Path="Module01-SecurityFundamentals/02-SecurityPipeline/SecurityPipeline.AppHost/SecurityPipeline.AppHost.csproj" />
+    <Project Path="Module01-SecurityFundamentals/02-SecurityPipeline/SecurityPipeline.ServiceDefaults/SecurityPipeline.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module01-SecurityFundamentals/03-HttpsAndForwardedHeaders/">
+    <File Path="Module01-SecurityFundamentals/03-HttpsAndForwardedHeaders/README.md" />
+    <File Path="Module01-SecurityFundamentals/03-HttpsAndForwardedHeaders/requests.http" />
+    <Project Path="Module01-SecurityFundamentals/03-HttpsAndForwardedHeaders/HttpsAndForwardedHeaders.Api/HttpsAndForwardedHeaders.Api.csproj" />
+    <Project Path="Module01-SecurityFundamentals/03-HttpsAndForwardedHeaders/HttpsAndForwardedHeaders.AppHost/HttpsAndForwardedHeaders.AppHost.csproj" />
+    <Project Path="Module01-SecurityFundamentals/03-HttpsAndForwardedHeaders/HttpsAndForwardedHeaders.Proxy/HttpsAndForwardedHeaders.Proxy.csproj" />
+    <Project Path="Module01-SecurityFundamentals/03-HttpsAndForwardedHeaders/HttpsAndForwardedHeaders.ServiceDefaults/HttpsAndForwardedHeaders.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module01-SecurityFundamentals/04-SecretsManagement/">
+    <File Path="Module01-SecurityFundamentals/04-SecretsManagement/README.md" />
+    <File Path="Module01-SecurityFundamentals/04-SecretsManagement/requests.http" />
+    <Project Path="Module01-SecurityFundamentals/04-SecretsManagement/SecretsManagement.Api/SecretsManagement.Api.csproj" />
+    <Project Path="Module01-SecurityFundamentals/04-SecretsManagement/SecretsManagement.AppHost/SecretsManagement.AppHost.csproj" />
+    <Project Path="Module01-SecurityFundamentals/04-SecretsManagement/SecretsManagement.ServiceDefaults/SecretsManagement.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module02-AuthenticationBasicsAndApiKeys/01-AuthenticationSchemes/">
+    <File Path="Module02-AuthenticationBasicsAndApiKeys/01-AuthenticationSchemes/README.md" />
+    <File Path="Module02-AuthenticationBasicsAndApiKeys/01-AuthenticationSchemes/requests.http" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/01-AuthenticationSchemes/AuthenticationSchemes.Api/AuthenticationSchemes.Api.csproj" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/01-AuthenticationSchemes/AuthenticationSchemes.AppHost/AuthenticationSchemes.AppHost.csproj" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/01-AuthenticationSchemes/AuthenticationSchemes.ServiceDefaults/AuthenticationSchemes.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module02-AuthenticationBasicsAndApiKeys/02-CookieAuthentication/">
+    <File Path="Module02-AuthenticationBasicsAndApiKeys/02-CookieAuthentication/README.md" />
+    <File Path="Module02-AuthenticationBasicsAndApiKeys/02-CookieAuthentication/requests.http" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/02-CookieAuthentication/CookieAuthentication.AppHost/CookieAuthentication.AppHost.csproj" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/02-CookieAuthentication/CookieAuthentication.ServiceDefaults/CookieAuthentication.ServiceDefaults.csproj" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/02-CookieAuthentication/CookieAuthentication.Web/CookieAuthentication.Web.csproj" />
+  </Folder>
+  <Folder Name="/Module02-AuthenticationBasicsAndApiKeys/03-AspNetCoreIdentity/">
+    <File Path="Module02-AuthenticationBasicsAndApiKeys/03-AspNetCoreIdentity/README.md" />
+    <File Path="Module02-AuthenticationBasicsAndApiKeys/03-AspNetCoreIdentity/requests.http" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/03-AspNetCoreIdentity/AspNetCoreIdentity.Api/AspNetCoreIdentity.Api.csproj" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/03-AspNetCoreIdentity/AspNetCoreIdentity.AppHost/AspNetCoreIdentity.AppHost.csproj" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/03-AspNetCoreIdentity/AspNetCoreIdentity.ServiceDefaults/AspNetCoreIdentity.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module02-AuthenticationBasicsAndApiKeys/04-Passkeys/">
+    <File Path="Module02-AuthenticationBasicsAndApiKeys/04-Passkeys/README.md" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/04-Passkeys/Passkeys.AppHost/Passkeys.AppHost.csproj" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/04-Passkeys/Passkeys.ServiceDefaults/Passkeys.ServiceDefaults.csproj" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/04-Passkeys/Passkeys.Web/Passkeys.Web.csproj" />
+  </Folder>
+  <Folder Name="/Module02-AuthenticationBasicsAndApiKeys/05-ApiKeys/">
+    <File Path="Module02-AuthenticationBasicsAndApiKeys/05-ApiKeys/README.md" />
+    <File Path="Module02-AuthenticationBasicsAndApiKeys/05-ApiKeys/requests.http" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/05-ApiKeys/ApiKeys.Api/ApiKeys.Api.csproj" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/05-ApiKeys/ApiKeys.AppHost/ApiKeys.AppHost.csproj" />
+    <Project Path="Module02-AuthenticationBasicsAndApiKeys/05-ApiKeys/ApiKeys.ServiceDefaults/ApiKeys.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module03-JwtFundamentals/01-TokenStructure/">
+    <File Path="Module03-JwtFundamentals/01-TokenStructure/README.md" />
+    <File Path="Module03-JwtFundamentals/01-TokenStructure/requests.http" />
+    <Project Path="Module03-JwtFundamentals/01-TokenStructure/TokenStructure.Api/TokenStructure.Api.csproj" />
+    <Project Path="Module03-JwtFundamentals/01-TokenStructure/TokenStructure.AppHost/TokenStructure.AppHost.csproj" />
+    <Project Path="Module03-JwtFundamentals/01-TokenStructure/TokenStructure.ServiceDefaults/TokenStructure.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module03-JwtFundamentals/02-JwtBearerValidation/">
+    <File Path="Module03-JwtFundamentals/02-JwtBearerValidation/README.md" />
+    <File Path="Module03-JwtFundamentals/02-JwtBearerValidation/requests.http" />
+    <Project Path="Module03-JwtFundamentals/02-JwtBearerValidation/JwtBearerValidation.Api/JwtBearerValidation.Api.csproj" />
+    <Project Path="Module03-JwtFundamentals/02-JwtBearerValidation/JwtBearerValidation.AppHost/JwtBearerValidation.AppHost.csproj" />
+    <Project Path="Module03-JwtFundamentals/02-JwtBearerValidation/JwtBearerValidation.ServiceDefaults/JwtBearerValidation.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module03-JwtFundamentals/03-RefreshTokens/">
+    <File Path="Module03-JwtFundamentals/03-RefreshTokens/README.md" />
+    <File Path="Module03-JwtFundamentals/03-RefreshTokens/requests.http" />
+    <Project Path="Module03-JwtFundamentals/03-RefreshTokens/RefreshTokens.Api/RefreshTokens.Api.csproj" />
+    <Project Path="Module03-JwtFundamentals/03-RefreshTokens/RefreshTokens.AppHost/RefreshTokens.AppHost.csproj" />
+    <Project Path="Module03-JwtFundamentals/03-RefreshTokens/RefreshTokens.ServiceDefaults/RefreshTokens.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module03-JwtFundamentals/04-JwtMistakes/">
+    <File Path="Module03-JwtFundamentals/04-JwtMistakes/README.md" />
+    <File Path="Module03-JwtFundamentals/04-JwtMistakes/requests.http" />
+    <Project Path="Module03-JwtFundamentals/04-JwtMistakes/JwtMistakes.AppHost/JwtMistakes.AppHost.csproj" />
+    <Project Path="Module03-JwtFundamentals/04-JwtMistakes/JwtMistakes.ServiceDefaults/JwtMistakes.ServiceDefaults.csproj" />
+    <Project Path="Module03-JwtFundamentals/04-JwtMistakes/JwtMistakes.Web/JwtMistakes.Web.csproj" />
+  </Folder>
+  <Folder Name="/Module04-JwtSigning/01-SigningAlgorithms/">
+    <File Path="Module04-JwtSigning/01-SigningAlgorithms/README.md" />
+    <File Path="Module04-JwtSigning/01-SigningAlgorithms/requests.http" />
+    <Project Path="Module04-JwtSigning/01-SigningAlgorithms/SigningAlgorithms.Api/SigningAlgorithms.Api.csproj" />
+    <Project Path="Module04-JwtSigning/01-SigningAlgorithms/SigningAlgorithms.AppHost/SigningAlgorithms.AppHost.csproj" />
+    <Project Path="Module04-JwtSigning/01-SigningAlgorithms/SigningAlgorithms.ServiceDefaults/SigningAlgorithms.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module04-JwtSigning/02-JwksAndKeyRotation/">
+    <File Path="Module04-JwtSigning/02-JwksAndKeyRotation/README.md" />
+    <File Path="Module04-JwtSigning/02-JwksAndKeyRotation/requests.http" />
+    <Project Path="Module04-JwtSigning/02-JwksAndKeyRotation/KeyRotation.Api/KeyRotation.Api.csproj" />
+    <Project Path="Module04-JwtSigning/02-JwksAndKeyRotation/KeyRotation.AppHost/KeyRotation.AppHost.csproj" />
+    <Project Path="Module04-JwtSigning/02-JwksAndKeyRotation/KeyRotation.Auth/KeyRotation.Auth.csproj" />
+    <Project Path="Module04-JwtSigning/02-JwksAndKeyRotation/KeyRotation.ServiceDefaults/KeyRotation.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module04-JwtSigning/03-BreakingTokens/">
+    <File Path="Module04-JwtSigning/03-BreakingTokens/README.md" />
+    <File Path="Module04-JwtSigning/03-BreakingTokens/requests.http" />
+    <Project Path="Module04-JwtSigning/03-BreakingTokens/BreakingTokens.Api/BreakingTokens.Api.csproj" />
+    <Project Path="Module04-JwtSigning/03-BreakingTokens/BreakingTokens.AppHost/BreakingTokens.AppHost.csproj" />
+    <Project Path="Module04-JwtSigning/03-BreakingTokens/BreakingTokens.ServiceDefaults/BreakingTokens.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module05-Authorization/01-RolesClaimsPolicies/">
+    <File Path="Module05-Authorization/01-RolesClaimsPolicies/README.md" />
+    <File Path="Module05-Authorization/01-RolesClaimsPolicies/requests.http" />
+    <Project Path="Module05-Authorization/01-RolesClaimsPolicies/RolesClaimsPolicies.Api/RolesClaimsPolicies.Api.csproj" />
+    <Project Path="Module05-Authorization/01-RolesClaimsPolicies/RolesClaimsPolicies.AppHost/RolesClaimsPolicies.AppHost.csproj" />
+    <Project Path="Module05-Authorization/01-RolesClaimsPolicies/RolesClaimsPolicies.ServiceDefaults/RolesClaimsPolicies.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module05-Authorization/02-ResourceBasedAuthorization/">
+    <File Path="Module05-Authorization/02-ResourceBasedAuthorization/README.md" />
+    <File Path="Module05-Authorization/02-ResourceBasedAuthorization/requests.http" />
+    <Project Path="Module05-Authorization/02-ResourceBasedAuthorization/ResourceBasedAuthorization.Api/ResourceBasedAuthorization.Api.csproj" />
+    <Project Path="Module05-Authorization/02-ResourceBasedAuthorization/ResourceBasedAuthorization.AppHost/ResourceBasedAuthorization.AppHost.csproj" />
+    <Project Path="Module05-Authorization/02-ResourceBasedAuthorization/ResourceBasedAuthorization.ServiceDefaults/ResourceBasedAuthorization.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module05-Authorization/03-EndpointPolicies/">
+    <File Path="Module05-Authorization/03-EndpointPolicies/README.md" />
+    <File Path="Module05-Authorization/03-EndpointPolicies/requests.http" />
+    <Project Path="Module05-Authorization/03-EndpointPolicies/EndpointPolicies.Api/EndpointPolicies.Api.csproj" />
+    <Project Path="Module05-Authorization/03-EndpointPolicies/EndpointPolicies.AppHost/EndpointPolicies.AppHost.csproj" />
+    <Project Path="Module05-Authorization/03-EndpointPolicies/EndpointPolicies.ServiceDefaults/EndpointPolicies.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module05-Authorization/04-PermissionBasedAuthorization/">
+    <File Path="Module05-Authorization/04-PermissionBasedAuthorization/README.md" />
+    <File Path="Module05-Authorization/04-PermissionBasedAuthorization/requests.http" />
+    <Project Path="Module05-Authorization/04-PermissionBasedAuthorization/PermissionBasedAuthorization.Api/PermissionBasedAuthorization.Api.csproj" />
+    <Project Path="Module05-Authorization/04-PermissionBasedAuthorization/PermissionBasedAuthorization.AppHost/PermissionBasedAuthorization.AppHost.csproj" />
+    <Project Path="Module05-Authorization/04-PermissionBasedAuthorization/PermissionBasedAuthorization.ServiceDefaults/PermissionBasedAuthorization.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module05-Authorization/05-TestingAuthorization/">
+    <File Path="Module05-Authorization/05-TestingAuthorization/README.md" />
+    <File Path="Module05-Authorization/05-TestingAuthorization/requests.http" />
+    <Project Path="Module05-Authorization/05-TestingAuthorization/TestingAuthorization.Api/TestingAuthorization.Api.csproj" />
+    <Project Path="Module05-Authorization/05-TestingAuthorization/TestingAuthorization.AppHost/TestingAuthorization.AppHost.csproj" />
+    <Project Path="Module05-Authorization/05-TestingAuthorization/TestingAuthorization.ServiceDefaults/TestingAuthorization.ServiceDefaults.csproj" />
+    <Project Path="Module05-Authorization/05-TestingAuthorization/TestingAuthorization.Tests/TestingAuthorization.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Module06-OAuthOpenIdConnectKeycloak/01-RolesScopesTokens/">
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/01-RolesScopesTokens/README.md" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/01-RolesScopesTokens/RolesScopesTokens.Api/RolesScopesTokens.Api.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/01-RolesScopesTokens/RolesScopesTokens.AppHost/RolesScopesTokens.AppHost.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/01-RolesScopesTokens/RolesScopesTokens.ServiceDefaults/RolesScopesTokens.ServiceDefaults.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/01-RolesScopesTokens/RolesScopesTokens.Web/RolesScopesTokens.Web.csproj" />
+  </Folder>
+  <Folder Name="/Module06-OAuthOpenIdConnectKeycloak/02-OAuthFlows/">
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/02-OAuthFlows/README.md" />
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/02-OAuthFlows/requests.http" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/02-OAuthFlows/OAuthFlows.AppHost/OAuthFlows.AppHost.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/02-OAuthFlows/OAuthFlows.ServiceDefaults/OAuthFlows.ServiceDefaults.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/02-OAuthFlows/OAuthFlows.Web/OAuthFlows.Web.csproj" />
+  </Folder>
+  <Folder Name="/Module06-OAuthOpenIdConnectKeycloak/03-KeycloakSetup/">
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/03-KeycloakSetup/README.md" />
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/03-KeycloakSetup/requests.http" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/03-KeycloakSetup/KeycloakSetup.AppHost/KeycloakSetup.AppHost.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/03-KeycloakSetup/KeycloakSetup.ServiceDefaults/KeycloakSetup.ServiceDefaults.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/03-KeycloakSetup/KeycloakSetup.Setup/KeycloakSetup.Setup.csproj" />
+  </Folder>
+  <Folder Name="/Module06-OAuthOpenIdConnectKeycloak/04-JwtBearerWithKeycloak/">
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/04-JwtBearerWithKeycloak/README.md" />
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/04-JwtBearerWithKeycloak/requests.http" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/04-JwtBearerWithKeycloak/JwtBearerWithKeycloak.Api/JwtBearerWithKeycloak.Api.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/04-JwtBearerWithKeycloak/JwtBearerWithKeycloak.AppHost/JwtBearerWithKeycloak.AppHost.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/04-JwtBearerWithKeycloak/JwtBearerWithKeycloak.ServiceDefaults/JwtBearerWithKeycloak.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module06-OAuthOpenIdConnectKeycloak/05-OpenIdConnectClient/">
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/05-OpenIdConnectClient/README.md" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/05-OpenIdConnectClient/OpenIdConnectClient.Api/OpenIdConnectClient.Api.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/05-OpenIdConnectClient/OpenIdConnectClient.AppHost/OpenIdConnectClient.AppHost.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/05-OpenIdConnectClient/OpenIdConnectClient.ServiceDefaults/OpenIdConnectClient.ServiceDefaults.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/05-OpenIdConnectClient/OpenIdConnectClient.Web/OpenIdConnectClient.Web.csproj" />
+  </Folder>
+  <Folder Name="/Module06-OAuthOpenIdConnectKeycloak/06-MachineToMachine/">
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/06-MachineToMachine/README.md" />
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/06-MachineToMachine/requests.http" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/06-MachineToMachine/MachineToMachine.Api/MachineToMachine.Api.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/06-MachineToMachine/MachineToMachine.AppHost/MachineToMachine.AppHost.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/06-MachineToMachine/MachineToMachine.Job/MachineToMachine.Job.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/06-MachineToMachine/MachineToMachine.ServiceDefaults/MachineToMachine.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module06-OAuthOpenIdConnectKeycloak/07-BffPattern/">
+    <File Path="Module06-OAuthOpenIdConnectKeycloak/07-BffPattern/README.md" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/07-BffPattern/BffPattern.Api/BffPattern.Api.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/07-BffPattern/BffPattern.AppHost/BffPattern.AppHost.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/07-BffPattern/BffPattern.Bff/BffPattern.Bff.csproj" />
+    <Project Path="Module06-OAuthOpenIdConnectKeycloak/07-BffPattern/BffPattern.ServiceDefaults/BffPattern.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module07-CertificatesAndTls/01-CertificateBasics/">
+    <File Path="Module07-CertificatesAndTls/01-CertificateBasics/README.md" />
+    <File Path="Module07-CertificatesAndTls/01-CertificateBasics/requests.http" />
+    <Project Path="Module07-CertificatesAndTls/01-CertificateBasics/CertificateBasics.Api/CertificateBasics.Api.csproj" />
+    <Project Path="Module07-CertificatesAndTls/01-CertificateBasics/CertificateBasics.AppHost/CertificateBasics.AppHost.csproj" />
+    <Project Path="Module07-CertificatesAndTls/01-CertificateBasics/CertificateBasics.ServiceDefaults/CertificateBasics.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module07-CertificatesAndTls/02-KestrelHttps/">
+    <File Path="Module07-CertificatesAndTls/02-KestrelHttps/README.md" />
+    <File Path="Module07-CertificatesAndTls/02-KestrelHttps/requests.http" />
+    <Project Path="Module07-CertificatesAndTls/02-KestrelHttps/KestrelHttps.Api/KestrelHttps.Api.csproj" />
+    <Project Path="Module07-CertificatesAndTls/02-KestrelHttps/KestrelHttps.AppHost/KestrelHttps.AppHost.csproj" />
+    <Project Path="Module07-CertificatesAndTls/02-KestrelHttps/KestrelHttps.ServiceDefaults/KestrelHttps.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module07-CertificatesAndTls/03-MutualTls/">
+    <File Path="Module07-CertificatesAndTls/03-MutualTls/README.md" />
+    <File Path="Module07-CertificatesAndTls/03-MutualTls/requests.http" />
+    <Project Path="Module07-CertificatesAndTls/03-MutualTls/MutualTls.Api/MutualTls.Api.csproj" />
+    <Project Path="Module07-CertificatesAndTls/03-MutualTls/MutualTls.AppHost/MutualTls.AppHost.csproj" />
+    <Project Path="Module07-CertificatesAndTls/03-MutualTls/MutualTls.Certificates/MutualTls.Certificates.csproj" />
+    <Project Path="Module07-CertificatesAndTls/03-MutualTls/MutualTls.Client/MutualTls.Client.csproj" />
+    <Project Path="Module07-CertificatesAndTls/03-MutualTls/MutualTls.ServiceDefaults/MutualTls.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module07-CertificatesAndTls/04-DataProtection/">
+    <File Path="Module07-CertificatesAndTls/04-DataProtection/README.md" />
+    <File Path="Module07-CertificatesAndTls/04-DataProtection/requests.http" />
+    <Project Path="Module07-CertificatesAndTls/04-DataProtection/DataProtectionKeys.Api/DataProtectionKeys.Api.csproj" />
+    <Project Path="Module07-CertificatesAndTls/04-DataProtection/DataProtectionKeys.AppHost/DataProtectionKeys.AppHost.csproj" />
+    <Project Path="Module07-CertificatesAndTls/04-DataProtection/DataProtectionKeys.ServiceDefaults/DataProtectionKeys.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module08-RateLimiting/01-RateLimitingAlgorithms/">
+    <File Path="Module08-RateLimiting/01-RateLimitingAlgorithms/README.md" />
+    <File Path="Module08-RateLimiting/01-RateLimitingAlgorithms/requests.http" />
+    <Project Path="Module08-RateLimiting/01-RateLimitingAlgorithms/RateLimitingAlgorithms.Api/RateLimitingAlgorithms.Api.csproj" />
+    <Project Path="Module08-RateLimiting/01-RateLimitingAlgorithms/RateLimitingAlgorithms.AppHost/RateLimitingAlgorithms.AppHost.csproj" />
+    <Project Path="Module08-RateLimiting/01-RateLimitingAlgorithms/RateLimitingAlgorithms.Client/RateLimitingAlgorithms.Client.csproj" />
+    <Project Path="Module08-RateLimiting/01-RateLimitingAlgorithms/RateLimitingAlgorithms.ServiceDefaults/RateLimitingAlgorithms.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module08-RateLimiting/02-Partitioning/">
+    <File Path="Module08-RateLimiting/02-Partitioning/README.md" />
+    <File Path="Module08-RateLimiting/02-Partitioning/requests.http" />
+    <Project Path="Module08-RateLimiting/02-Partitioning/Partitioning.Api/Partitioning.Api.csproj" />
+    <Project Path="Module08-RateLimiting/02-Partitioning/Partitioning.AppHost/Partitioning.AppHost.csproj" />
+    <Project Path="Module08-RateLimiting/02-Partitioning/Partitioning.ServiceDefaults/Partitioning.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module08-RateLimiting/03-DistributedRateLimiting/">
+    <File Path="Module08-RateLimiting/03-DistributedRateLimiting/README.md" />
+    <File Path="Module08-RateLimiting/03-DistributedRateLimiting/requests.http" />
+    <Project Path="Module08-RateLimiting/03-DistributedRateLimiting/DistributedRateLimiting.Api/DistributedRateLimiting.Api.csproj" />
+    <Project Path="Module08-RateLimiting/03-DistributedRateLimiting/DistributedRateLimiting.AppHost/DistributedRateLimiting.AppHost.csproj" />
+    <Project Path="Module08-RateLimiting/03-DistributedRateLimiting/DistributedRateLimiting.ServiceDefaults/DistributedRateLimiting.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module09-WebVulnerabilities/01-XssAndCsp/">
+    <File Path="Module09-WebVulnerabilities/01-XssAndCsp/README.md" />
+    <File Path="Module09-WebVulnerabilities/01-XssAndCsp/requests.http" />
+    <Project Path="Module09-WebVulnerabilities/01-XssAndCsp/XssAndCsp.AppHost/XssAndCsp.AppHost.csproj" />
+    <Project Path="Module09-WebVulnerabilities/01-XssAndCsp/XssAndCsp.ServiceDefaults/XssAndCsp.ServiceDefaults.csproj" />
+    <Project Path="Module09-WebVulnerabilities/01-XssAndCsp/XssAndCsp.Web/XssAndCsp.Web.csproj" />
+  </Folder>
+  <Folder Name="/Module09-WebVulnerabilities/02-Csrf/">
+    <File Path="Module09-WebVulnerabilities/02-Csrf/README.md" />
+    <File Path="Module09-WebVulnerabilities/02-Csrf/requests.http" />
+    <Project Path="Module09-WebVulnerabilities/02-Csrf/Csrf.AppHost/Csrf.AppHost.csproj" />
+    <Project Path="Module09-WebVulnerabilities/02-Csrf/Csrf.EvilSite/Csrf.EvilSite.csproj" />
+    <Project Path="Module09-WebVulnerabilities/02-Csrf/Csrf.ServiceDefaults/Csrf.ServiceDefaults.csproj" />
+    <Project Path="Module09-WebVulnerabilities/02-Csrf/Csrf.Shop/Csrf.Shop.csproj" />
+  </Folder>
+  <Folder Name="/Module09-WebVulnerabilities/03-InjectionSsrfOpenRedirect/">
+    <File Path="Module09-WebVulnerabilities/03-InjectionSsrfOpenRedirect/README.md" />
+    <File Path="Module09-WebVulnerabilities/03-InjectionSsrfOpenRedirect/requests.http" />
+    <Project Path="Module09-WebVulnerabilities/03-InjectionSsrfOpenRedirect/InjectionAndSsrf.Api/InjectionAndSsrf.Api.csproj" />
+    <Project Path="Module09-WebVulnerabilities/03-InjectionSsrfOpenRedirect/InjectionAndSsrf.AppHost/InjectionAndSsrf.AppHost.csproj" />
+    <Project Path="Module09-WebVulnerabilities/03-InjectionSsrfOpenRedirect/InjectionAndSsrf.Partner/InjectionAndSsrf.Partner.csproj" />
+    <Project Path="Module09-WebVulnerabilities/03-InjectionSsrfOpenRedirect/InjectionAndSsrf.ServiceDefaults/InjectionAndSsrf.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Module09-WebVulnerabilities/04-Cors/">
+    <File Path="Module09-WebVulnerabilities/04-Cors/README.md" />
+    <File Path="Module09-WebVulnerabilities/04-Cors/requests.http" />
+    <Project Path="Module09-WebVulnerabilities/04-Cors/CorsDemo.Api/CorsDemo.Api.csproj" />
+    <Project Path="Module09-WebVulnerabilities/04-Cors/CorsDemo.AppHost/CorsDemo.AppHost.csproj" />
+    <Project Path="Module09-WebVulnerabilities/04-Cors/CorsDemo.ServiceDefaults/CorsDemo.ServiceDefaults.csproj" />
+    <Project Path="Module09-WebVulnerabilities/04-Cors/CorsDemo.Web/CorsDemo.Web.csproj" />
+  </Folder>
+  <Folder Name="/Module09-WebVulnerabilities/05-InputValidation/">
+    <File Path="Module09-WebVulnerabilities/05-InputValidation/README.md" />
+    <File Path="Module09-WebVulnerabilities/05-InputValidation/requests.http" />
+    <Project Path="Module09-WebVulnerabilities/05-InputValidation/InputValidation.Api/InputValidation.Api.csproj" />
+    <Project Path="Module09-WebVulnerabilities/05-InputValidation/InputValidation.AppHost/InputValidation.AppHost.csproj" />
+    <Project Path="Module09-WebVulnerabilities/05-InputValidation/InputValidation.ServiceDefaults/InputValidation.ServiceDefaults.csproj" />
+  </Folder>
+</Solution>

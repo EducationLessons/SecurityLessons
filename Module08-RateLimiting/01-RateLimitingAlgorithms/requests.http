@@ -1,0 +1,19 @@
+@client = http://localhost:5821
+
+### 7- fixed window
+GET {{client}}/steady/fixed?count=26
+
+### 7- sliding window
+GET {{client}}/steady/sliding?count=26
+
+### 7- token bucket
+GET {{client}}/steady/bucket?count=20
+
+### 8- many requests around the border of two windows: compare fixed and sliding
+GET {{client}}/border/fixed
+
+###
+GET {{client}}/border/sliding
+
+### 9- concurrency: 5 requests at the same moment
+GET {{client}}/together/concurrency?count=5

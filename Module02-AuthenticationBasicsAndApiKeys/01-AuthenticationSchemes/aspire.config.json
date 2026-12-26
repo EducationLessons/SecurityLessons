@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "AuthenticationSchemes.AppHost/AuthenticationSchemes.AppHost.csproj"
+  }
+}

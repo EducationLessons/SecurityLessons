@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "InjectionAndSsrf.AppHost/InjectionAndSsrf.AppHost.csproj"
+  }
+}

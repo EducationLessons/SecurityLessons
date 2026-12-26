@@ -1,0 +1,7 @@
+@api = http://localhost:5505
+
+### 1- public: 200
+GET {{api}}/products
+
+### 1- without a login: 401
+GET {{api}}/orders

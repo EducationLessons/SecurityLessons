@@ -1,0 +1,21 @@
+@api = http://localhost:5904
+
+# Open http://localhost:5924 for the browser part.
+
+### 4- not a browser: CORS does not stop this request
+GET {{api}}/closed
+
+### 6- the preflight that the browser sends before PUT
+OPTIONS {{api}}/profile
+Origin: http://localhost:5924
+Access-Control-Request-Method: PUT
+Access-Control-Request-Headers: content-type
+
+### 2- the same question from another website: no Access-Control headers in the answer
+OPTIONS {{api}}/profile
+Origin: https://evil.example
+Access-Control-Request-Method: PUT
+
+### 3- the vulnerable policy says yes to everybody
+GET {{api}}/vulnerable
+Origin: https://evil.example

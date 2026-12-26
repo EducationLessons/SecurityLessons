@@ -1,0 +1,19 @@
+@api = http://localhost:5504
+
+### log in as support
+POST {{api}}/login?name=ali&role=support
+
+### 5- support may read orders: 200
+GET {{api}}/orders
+
+### 5- support may not refund: 403
+POST {{api}}/orders/5/refund
+
+### log in as admin
+POST {{api}}/login?name=zeynep&role=admin
+
+### 6- give support the refund permission; then log in as support and refund again
+PUT {{api}}/roles/support
+Content-Type: application/json
+
+[ "orders:read", "orders:refund" ]

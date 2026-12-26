@@ -1,0 +1,10 @@
+@web = https://localhost:7202
+
+### 5- a page without a login: 302 to /Login
+# @no-redirect
+GET {{web}}/
+
+### 6- an API endpoint without a login: 401
+GET {{web}}/api/profile
+
+### 4- to log in, open {{web}} in the browser

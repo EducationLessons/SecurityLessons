@@ -1,0 +1,16 @@
+@api = http://localhost:5701
+
+### 4- look into a certificate
+GET {{api}}/certificates/good
+
+### 5- good
+GET {{api}}/check/good
+
+### 5- expired
+GET {{api}}/check/expired
+
+### 5- unknown-root
+GET {{api}}/check/unknown-root
+
+### 5- other-host
+GET {{api}}/check/other-host

@@ -1,0 +1,9 @@
+@page
+@model IndexModel
+<h1>Hello @User.Identity!.Name</h1>
+<form method="post"><button>Log out</button></form>
+<p>Cookies that JavaScript can see: <code id="cookies"></code></p>
+<script>
+    // HttpOnly: this stays empty, although the browser has the session cookie.
+    document.getElementById('cookies').textContent = document.cookie || '(none)';
+</script>

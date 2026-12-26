@@ -1,0 +1,19 @@
+@api = http://localhost:5802
+
+### 2- no login: 2 requests in 30 seconds, then 429
+GET {{api}}/products
+
+### 2- a partner with the plan "free": 5 requests
+GET {{api}}/products
+X-Api-Key: demo-key-tiny
+
+### 2- a partner with the plan "gold": 10 requests
+GET {{api}}/products
+X-Api-Key: demo-key-acme
+
+### log in, then send the first request again: 4 requests for each user
+POST {{api}}/login?name=ali
+
+### 3- the mistake: change the number after each 429, and the limit is gone
+GET {{api}}/vulnerable
+X-Api-Key: invented-1

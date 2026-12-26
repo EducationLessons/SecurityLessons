@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "XssAndCsp.AppHost/XssAndCsp.AppHost.csproj"
+  }
+}

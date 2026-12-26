@@ -1,0 +1,31 @@
+@api = http://localhost:5401
+
+# Paste the token from the login server.
+@token = paste-the-token
+
+### 5- the login server signs with HS256
+POST {{api}}/login-server/HS256
+
+### 6- the orders API verifies HS256
+POST {{api}}/orders-api/HS256
+Content-Type: application/json
+
+{ "token": "{{token}}" }
+
+### 5- the login server signs with RS256
+POST {{api}}/login-server/RS256
+
+### 6- the orders API verifies RS256
+POST {{api}}/orders-api/RS256
+Content-Type: application/json
+
+{ "token": "{{token}}" }
+
+### 5- the login server signs with ES256
+POST {{api}}/login-server/ES256
+
+### 6- the orders API verifies ES256
+POST {{api}}/orders-api/ES256
+Content-Type: application/json
+
+{ "token": "{{token}}" }

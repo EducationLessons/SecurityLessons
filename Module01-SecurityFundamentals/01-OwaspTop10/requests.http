@@ -1,0 +1,37 @@
+@api = http://localhost:5101
+
+### 4- ali reads order 2, which belongs to veli
+GET {{api}}/vulnerable/orders/2
+X-User: ali
+
+### 5- the same request on the secure endpoint
+GET {{api}}/secure/orders/2
+X-User: ali
+
+### 6- ali makes himself admin
+PUT {{api}}/vulnerable/me
+X-User: ali
+Content-Type: application/json
+
+{ "displayName": "Ali", "role": "admin" }
+
+### 8- veli tries the same on the secure endpoint
+PUT {{api}}/secure/me
+X-User: veli
+Content-Type: application/json
+
+{ "displayName": "Veli", "role": "admin" }
+
+### 9- ask for a huge page
+GET {{api}}/vulnerable/orders?take=100000
+X-User: ali
+
+### 10- the same request on the secure endpoint
+GET {{api}}/secure/orders?take=100000
+X-User: ali
+
+### 12- trigger an error
+GET {{api}}/vulnerable/report
+
+### 13- the same error on the secure endpoint
+GET {{api}}/secure/report

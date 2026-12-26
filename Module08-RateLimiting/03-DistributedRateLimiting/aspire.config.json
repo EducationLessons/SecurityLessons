@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "DistributedRateLimiting.AppHost/DistributedRateLimiting.AppHost.csproj"
+  }
+}

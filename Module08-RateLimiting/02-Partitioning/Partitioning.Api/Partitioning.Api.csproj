@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="../Partitioning.ServiceDefaults/Partitioning.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>

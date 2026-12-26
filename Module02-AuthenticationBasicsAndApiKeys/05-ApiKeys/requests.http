@@ -1,0 +1,32 @@
+@api = http://localhost:5205
+
+# Paste the values from the answer of request 7.
+@key = shop_paste-the-key
+@id = paste-the-id
+
+### 6- no key: 401
+GET {{api}}/orders
+
+### 7- create a key for the client "mobile-app"
+POST {{api}}/keys?client=mobile-app
+
+### 6- call the API with the key
+GET {{api}}/orders
+X-Api-Key: {{key}}
+
+### 8- the server stores only the hash
+GET {{api}}/keys
+
+### 9- rotate: a new key, the old one works for 24 more hours
+POST {{api}}/keys/{{id}}/rotate
+
+### 9- the old key still works
+GET {{api}}/orders
+X-Api-Key: {{key}}
+
+### 10- revoke the old key
+DELETE {{api}}/keys/{{id}}
+
+### 10- now the old key gets 401
+GET {{api}}/orders
+X-Api-Key: {{key}}

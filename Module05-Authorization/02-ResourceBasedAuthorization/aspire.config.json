@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "ResourceBasedAuthorization.AppHost/ResourceBasedAuthorization.AppHost.csproj"
+  }
+}

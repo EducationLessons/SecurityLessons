@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "CertificateBasics.AppHost/CertificateBasics.AppHost.csproj"
+  }
+}

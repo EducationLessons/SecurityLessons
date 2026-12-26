@@ -1,0 +1,6 @@
+@web = http://localhost:5901
+
+# Open these three addresses in the browser: /vulnerable, /secure, /with-csp
+
+### 4- look at the headers
+GET {{web}}/with-csp

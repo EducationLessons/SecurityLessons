@@ -1,0 +1,10 @@
+@setup = http://localhost:5603
+
+### 3 to 8- create the realm (you can send it more than once)
+POST {{setup}}/setup
+
+### 9- a token without the scope
+GET {{setup}}/token-claims
+
+### 9- a token with the scope: look at "aud" and "scope"
+GET {{setup}}/token-claims?scope=orders.read

@@ -1,0 +1,7 @@
+@api = https://localhost:7702
+
+### 5- the TLS version and the certificate
+GET {{api}}/connection
+
+### 4- write a new certificate file, then send the first request again
+POST {{api}}/renew

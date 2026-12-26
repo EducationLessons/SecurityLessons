@@ -361,3 +361,14 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# SQLite files of the lessons
+*.db
+*.db-shm
+*.db-wal
+
+# Private keys that the lessons create
+keys/
+
+# Certificates and Data Protection keys that the lessons create
+certs/
+key-ring*/

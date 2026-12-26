@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "AspNetCoreIdentity.AppHost/AspNetCoreIdentity.AppHost.csproj"
+  }
+}

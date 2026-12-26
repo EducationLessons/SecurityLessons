@@ -1,0 +1,9 @@
+@page "/secure"
+@inject Guestbook Guestbook
+<h1>Secure: Razor encodes the text</h1>
+<p>Status: <b id="status">fine</b></p>
+@* 3- The fix: a normal @ writes the comment as text. *@
+@foreach (var comment in Guestbook.Comments)
+{
+    <p>@comment</p>
+}

@@ -1,0 +1,10 @@
+@client = http://localhost:5723
+
+### 7- acme
+GET {{client}}/call-as/acme
+
+### 7- mallory
+GET {{client}}/call-as/mallory
+
+### 7- none
+GET {{client}}/call-as/none

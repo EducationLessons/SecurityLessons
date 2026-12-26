@@ -1,0 +1,15 @@
+@web = http://localhost:5602
+
+# Paste device_code from request 5.
+@deviceCode = paste-the-device-code
+
+### 2- the authorization code flow needs a browser: open {{web}}/login (ali / demo-password)
+
+### 4- client credentials
+POST {{web}}/client-credentials
+
+### 5- device code: open verification_uri_complete in the browser and log in
+POST {{web}}/device/start
+
+### 6- before the login: authorization_pending; after it: tokens
+POST {{web}}/device/poll?deviceCode={{deviceCode}}

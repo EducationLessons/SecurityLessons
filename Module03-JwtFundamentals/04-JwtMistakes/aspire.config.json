@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "JwtMistakes.AppHost/JwtMistakes.AppHost.csproj"
+  }
+}

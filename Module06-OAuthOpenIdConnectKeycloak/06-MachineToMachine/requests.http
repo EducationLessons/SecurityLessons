@@ -1,0 +1,4 @@
+@api = http://localhost:5606
+
+### 2- without a token: 401. The job calls the same address with a token every 10 seconds; look at its log in the dashboard.
+GET {{api}}/orders/count

@@ -1,0 +1,10 @@
+@page
+@model LoginModel
+<h1>Log in</h1>
+<p>Demo user: <code>ali</code> / <code>demo-password</code></p>
+<form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+    <input asp-for="UserName" placeholder="User name" />
+    <input asp-for="Password" type="password" placeholder="Password" />
+    <button>Log in</button>
+</form>
+<div asp-validation-summary="All"></div>

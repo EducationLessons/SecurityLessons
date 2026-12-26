@@ -1,0 +1,11 @@
+@proxy = https://localhost:7123
+@api = http://localhost:5103
+
+### 9- through the proxy with HTTPS: 200 and a Strict-Transport-Security header
+GET {{proxy}}/connection
+
+### 5- through the proxy with HTTP: 307 to https://localhost:7123
+GET http://localhost:5123/connection
+
+### 5- straight to the API with HTTP: also 307
+GET {{api}}/connection

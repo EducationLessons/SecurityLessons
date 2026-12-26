@@ -1,0 +1,9 @@
+@page "/vulnerable"
+@inject Guestbook Guestbook
+<h1>Vulnerable: Html.Raw, no CSP</h1>
+<p>Status: <b id="status">fine</b></p>
+@* 2- The bug: Html.Raw writes the comment as HTML. *@
+@foreach (var comment in Guestbook.Comments)
+{
+    <p>@Html.Raw(comment)</p>
+}

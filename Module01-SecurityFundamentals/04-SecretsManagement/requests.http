@@ -1,0 +1,4 @@
+@api = http://localhost:5104
+
+### 7- where does each secret come from?
+GET {{api}}/secrets

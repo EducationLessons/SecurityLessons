@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "JwtBearerWithKeycloak.AppHost/JwtBearerWithKeycloak.AppHost.csproj"
+  }
+}

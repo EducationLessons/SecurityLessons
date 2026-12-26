@@ -1,0 +1,26 @@
+@api = http://localhost:5302
+
+# Paste the token from one of the requests below.
+@token = paste-the-token
+
+### 6- no token: 401
+GET {{api}}/me
+
+### 6- with the token
+GET {{api}}/me
+Authorization: Bearer {{token}}
+
+### 5- valid
+POST {{api}}/token/valid
+
+### 5- wrong-issuer
+POST {{api}}/token/wrong-issuer
+
+### 5- wrong-audience
+POST {{api}}/token/wrong-audience
+
+### 5- expired
+POST {{api}}/token/expired
+
+### 5- wrong-key
+POST {{api}}/token/wrong-key

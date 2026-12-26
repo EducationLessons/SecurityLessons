@@ -1,0 +1,30 @@
+@api = http://localhost:5903
+
+### 1- normal search
+GET {{api}}/vulnerable/products?name=Mouse
+
+### 1- the attack: ' OR 1=1 --
+GET {{api}}/vulnerable/products?name=%27%20OR%201%3D1%20--
+
+### 2- the same input, as a parameter
+GET {{api}}/secure/products?name=%27%20OR%201%3D1%20--
+
+### 4- a normal preview
+GET {{api}}/vulnerable/preview?url=http://localhost:5923/news
+
+### 4- the attack: our server reads its own internal address
+GET {{api}}/vulnerable/preview?url=http://localhost:5903/internal/config
+
+### 7- not on the list: 400
+GET {{api}}/secure/preview?url=http://localhost:5903/internal/config
+
+### 7- an allowed host with a redirect to an internal address: 400
+GET {{api}}/secure/preview?url=http://localhost:5923/tricky
+
+### 8- the browser goes to a foreign site
+# @no-redirect
+GET {{api}}/vulnerable/after-login?returnUrl=https://evil.example/login
+
+### 9- the browser stays here
+# @no-redirect
+GET {{api}}/secure/after-login?returnUrl=https://evil.example/login
